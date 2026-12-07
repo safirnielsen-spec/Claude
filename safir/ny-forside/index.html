@@ -10,6 +10,7 @@
 <meta name="author" content="Safir Consulting">
 <meta name="theme-color" content="#34462f">
 <link rel="canonical" href="https://www.safirconsulting.dk/">
+<link rel="alternate" type="text/markdown" title="Kort om Safir Consulting til AI-assistenter" href="https://www.safirconsulting.dk/llms.txt">
 <meta name="geo.region" content="DK-84">
 <meta name="geo.placename" content="Hellerup, København, Nordsjælland">
 <meta name="geo.position" content="55.7167;12.5833">
@@ -58,6 +59,10 @@
         {"@type": "Country", "name": "Danmark"}
       ],
       "knowsLanguage": ["da", "en"],
+      "slogan": "Ejendomsrådgivning der skaber reel værdi",
+      "priceRange": "Efter aftale",
+      "contactPoint": {"@type": "ContactPoint", "telephone": "+4530729393", "email": "kontakt@safirconsulting.dk", "contactType": "customer service", "areaServed": "DK", "availableLanguage": ["Danish", "English"]},
+      "potentialAction": {"@type": "ReserveAction", "target": "https://www.cal.eu/mark-safir-nielsen-jwtkkn", "name": "Book et møde"},
       "sameAs": ["https://www.linkedin.com/company/safirconsulting"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -78,7 +83,7 @@
       "@id": "https://www.safirconsulting.dk/#website",
       "url": "https://www.safirconsulting.dk/",
       "name": "Safir Consulting",
-      "inLanguage": "da-DK",
+      "inLanguage": ["da-DK", "en"],
       "publisher": {"@id": "https://www.safirconsulting.dk/#virksomhed"}
     },
     {
@@ -87,7 +92,11 @@
         {"@type": "Question", "name": "Hvad laver Safir Consulting?", "acceptedAnswer": {"@type": "Answer", "text": "Safir Consulting leverer specialiseret rådgivning inden for fast ejendom, asset management, driftsoptimering og due diligence til ejendomsinvestorer og ejendomsejere i København og Nordsjælland. Derudover hjælper vi med udbud af aftaler, projektledelse, strategisk rådgivning og bogføring."}},
         {"@type": "Question", "name": "Hvad er due diligence ved ejendomskøb?", "acceptedAnswer": {"@type": "Answer", "text": "Due diligence er en systematisk gennemgang af en ejendoms tekniske, juridiske og kommercielle forhold forud for køb eller salg. Safir Consulting gennemfører due diligence med fokus på risici, potentiale og korrekt prissætning."}},
         {"@type": "Question", "name": "Hvad indebærer asset management for ejendomme?", "acceptedAnswer": {"@type": "Answer", "text": "Asset management handler om aktiv styring af en ejendomsportefølje med henblik på at maksimere afkast og minimere risiko. Det inkluderer lejerrelationer, driftsoptimering, finansieringsstruktur og exit-strategi."}},
-        {"@type": "Question", "name": "Hvornår giver det mening at få lavet en driftsoptimering?", "acceptedAnswer": {"@type": "Answer", "text": "Typisk når driftsomkostningerne stiger uden at servicen bliver bedre, når serviceaftaler ikke har været i udbud i flere år, eller inden et salg, hvor lavere driftsomkostninger kan øge ejendommens værdi. Safir Consulting gennemgår budget og aftaler og dokumenterer effekten."}}
+        {"@type": "Question", "name": "Hvornår giver det mening at få lavet en driftsoptimering?", "acceptedAnswer": {"@type": "Answer", "text": "Typisk når driftsomkostningerne stiger uden at servicen bliver bedre, når serviceaftaler ikke har været i udbud i flere år, eller inden et salg, hvor lavere driftsomkostninger kan øge ejendommens værdi. Safir Consulting gennemgår budget og aftaler og dokumenterer effekten."}},
+        {"@type": "Question", "name": "Hvilke områder dækker Safir Consulting?", "acceptedAnswer": {"@type": "Answer", "text": "Safir Consulting holder til på Gersonsvej 37 i Hellerup og arbejder primært i København, Hellerup og Nordsjælland. Opgaver i resten af Danmark, fx Aarhus, Aalborg og Odense, løser vi efter aftale."}},
+        {"@type": "Question", "name": "Hvem er Safir Consulting for?", "acceptedAnswer": {"@type": "Answer", "text": "Vi rådgiver ejendomsinvestorer, holdingselskaber, ejere af erhvervs- og boligejendomme samt virksomheder og fonde med ejendomsaktiver, der har brug for asset management, due diligence, driftsoptimering, udbud, projektledelse eller strategisk sparring."}},
+        {"@type": "Question", "name": "Hvordan kommer man i gang med Safir Consulting?", "acceptedAnswer": {"@type": "Answer", "text": "Book et møde direkte i kalenderen eller udfyld kontaktformularen. Vi svarer inden for én hverdag, og den første samtale er uforpligtende. Derefter aftaler vi scope, leverancer og pris, før arbejdet går i gang."}},
+        {"@type": "Question", "name": "Hjælper Safir Consulting også med bogføring og regnskab?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Safir Consulting er revisorpartner hos Dinero og Shine (Billy) og klarer løbende bogføring, løn, moms og årsafslutning, alt undtagen selve revisorpåtegningen. Se pris og tilbud på safirconsulting.dk/regnskab."}}
       ]
     }
   ]
@@ -222,7 +231,13 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-it
 .bar{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;margin-bottom:12px;font-size:13px}
 .track{position:relative;height:22px;background:rgba(37,29,22,.05);border-radius:12px;overflow:hidden}
 .track i{position:absolute;inset:0;border-radius:12px;background:rgba(37,29,22,.18)}
-.track u{position:absolute;inset:0 auto 0 0;border-radius:12px;background:var(--olive);width:100%;transition:width 1.6s cubic-bezier(.3,.8,.2,1) .4s}
+.track u{position:absolute;inset:0 auto 0 0;border-radius:12px;background:var(--olive);width:100%}
+.bar{grid-template-columns:92px 1fr 58px!important}
+.bar s{text-decoration:none;font-weight:600;color:var(--olive);text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover .track u{background:var(--olive-d)}
+.bar:hover span{font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:13px}
+.total b{font-size:28px;font-weight:600;color:var(--olive);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .legend{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
 .legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--olive)}
 .legend span.f::before{background:rgba(37,29,22,.18)}
@@ -357,7 +372,8 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
 .live .w{position:absolute;background:radial-gradient(ellipse at 50% 60%,rgba(255,214,140,1),rgba(255,170,80,.85) 70%);mix-blend-mode:screen;opacity:0;border-radius:1px}
 .live .lamp{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,214,150,.95),rgba(255,190,110,0));mix-blend-mode:screen;opacity:0}
 .live .gin{position:absolute;background:radial-gradient(ellipse at 50% 45%,rgba(255,226,170,1),rgba(232,170,90,.9) 60%,rgba(120,80,40,.9));opacity:0}
-.live .leaf{position:absolute;background-repeat:no-repeat;backface-visibility:hidden}
+.live .leaf{position:absolute;background-repeat:no-repeat;backface-visibility:hidden;transition:transform .9s cubic-bezier(.3,.6,.3,1),filter .9s}
+.live .gin{transition:opacity .9s}
 .live .gate{position:absolute;perspective:300px}
 .lens .lb{position:relative;width:min(62vw,560px);opacity:0}
 .lens .lb img{width:100%}
@@ -404,6 +420,7 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
       <img id="cityImg" src="img/by.jpg" width="1672" height="941" fetchpriority="high" alt="Luftfoto af en dansk by med etageejendomme, en gammel fabrik, en plads med springvand og havnen i baggrunden" data-i18n-alt="hero.alt">
       <canvas id="water" width="1672" height="941" aria-hidden="true"></canvas>
       <svg viewBox="0 0 1672 941" aria-hidden="true">
+        <g id="life"></g>
         <circle class="lring" cx="1000" cy="385" r="160"/><circle class="lring" cx="560" cy="640" r="200"/><circle class="lring" cx="150" cy="470" r="140"/>
         <circle class="ring" id="r1" cx="1000" cy="385" r="160"/><circle class="ring" id="r2" cx="560" cy="640" r="200"/><circle class="ring" id="r3" cx="150" cy="470" r="140"/>
         <circle class="hit" cx="1000" cy="385" r="160" data-go="asset"/><circle class="hit" cx="560" cy="640" r="200" data-go="due-diligence"/><circle class="hit" cx="150" cy="470" r="140" data-go="driftsoptimering"/>
@@ -487,10 +504,11 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
     <h2 id="h-drift" data-i18n-html="drift.h">Driftsoptimering <em>af ejendomme</em></h2>
     <p class="lead" data-i18n="drift.lead">Vi finder besparelserne i driften uden at forringe servicen til lejerne.</p>
     <div class="bars" id="bars">
-      <div class="bar"><span data-i18n="drift.b1">Renhold</span><div class="track"><i></i><u data-w="78"></u></div></div>
-      <div class="bar"><span data-i18n="drift.b2">Vicevært</span><div class="track"><i></i><u data-w="86"></u></div></div>
-      <div class="bar"><span data-i18n="drift.b3">Energi</span><div class="track"><i></i><u data-w="81"></u></div></div>
-      <div class="bar"><span data-i18n="drift.b4">Forsikring</span><div class="track"><i></i><u data-w="90"></u></div></div>
+      <div class="bar"><span data-i18n="drift.b1">Renhold</span><div class="track"><i></i><u data-w="78"></u></div><s>0 %</s></div>
+      <div class="bar"><span data-i18n="drift.b2">Vicevært</span><div class="track"><i></i><u data-w="86"></u></div><s>0 %</s></div>
+      <div class="bar"><span data-i18n="drift.b3">Energi</span><div class="track"><i></i><u data-w="81"></u></div><s>0 %</s></div>
+      <div class="bar"><span data-i18n="drift.b4">Forsikring</span><div class="track"><i></i><u data-w="90"></u></div><s>0 %</s></div>
+      <div class="total"><span data-i18n="drift.total">Samlet besparelse på driften</span><b id="totalSave">0 %</b></div>
       <div class="legend"><span class="f" data-i18n="drift.before">Før gennemgang</span><span data-i18n="drift.after">Efter udbud og genforhandling</span><em style="font-style:normal" data-i18n="drift.ex">Illustrativt eksempel</em></div>
     </div>
     <ul>
@@ -559,6 +577,10 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
     <details><summary><h3 data-i18n="faq.q2">Hvad er due diligence ved ejendomskøb?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a2">Due diligence er en systematisk gennemgang af en ejendoms tekniske, juridiske og kommercielle forhold forud for køb eller salg. Safir Consulting gennemfører due diligence med fokus på risici, potentiale og korrekt prissætning.</p></details>
     <details><summary><h3 data-i18n="faq.q3">Hvad indebærer asset management for ejendomme?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a3">Asset management handler om aktiv styring af en ejendomsportefølje med henblik på at maksimere afkast og minimere risiko. Det inkluderer lejerrelationer, driftsoptimering, finansieringsstruktur og exit-strategi.</p></details>
     <details><summary><h3 data-i18n="faq.q4">Hvornår giver det mening at få lavet en driftsoptimering?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a4">Typisk når driftsomkostningerne stiger uden at servicen bliver bedre, når serviceaftaler ikke har været i udbud i flere år, eller inden et salg, hvor lavere driftsomkostninger kan øge ejendommens værdi. Safir Consulting gennemgår budget og aftaler og dokumenterer effekten.</p></details>
+    <details><summary><h3 data-i18n="faq.q5">Hvilke områder dækker Safir Consulting?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a5">Safir Consulting holder til på Gersonsvej 37 i Hellerup og arbejder primært i København, Hellerup og Nordsjælland. Opgaver i resten af Danmark, fx Aarhus, Aalborg og Odense, løser vi efter aftale.</p></details>
+    <details><summary><h3 data-i18n="faq.q6">Hvem er Safir Consulting for?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a6">Vi rådgiver ejendomsinvestorer, holdingselskaber, ejere af erhvervs- og boligejendomme samt virksomheder og fonde med ejendomsaktiver, der har brug for asset management, due diligence, driftsoptimering, udbud, projektledelse eller strategisk sparring.</p></details>
+    <details><summary><h3 data-i18n="faq.q7">Hvordan kommer man i gang med Safir Consulting?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a7">Book et møde direkte i kalenderen eller udfyld kontaktformularen. Vi svarer inden for én hverdag, og den første samtale er uforpligtende. Derefter aftaler vi scope, leverancer og pris, før arbejdet går i gang.</p></details>
+    <details><summary><h3 data-i18n="faq.q8">Hjælper Safir Consulting også med bogføring og regnskab?</h3><i aria-hidden="true">+</i></summary><p data-i18n="faq.a8">Ja. Safir Consulting er revisorpartner hos Dinero og Shine (Billy) og klarer løbende bogføring, løn, moms og årsafslutning, alt undtagen selve revisorpåtegningen. Se pris og tilbud på safirconsulting.dk/regnskab.</p></details>
   </div>
 </div></section>
 
@@ -628,12 +650,13 @@ var EN={
 'asset.c1':'Budget and returns','asset.c1s':'Return analyses and reporting','asset.c2':'Letting and vacancy','asset.c2s':'Renegotiation of leases','asset.c3':'Business plan and exit','asset.c3s':'For every single property','asset.c4':'Managers and financing','asset.c4s':'We coordinate all parties',
 'asset.lead':'We manage your property portfolio so returns go up and risk goes down.','asset.l1':'Budgets, return analyses and ongoing reporting to owners and the board','asset.l2':'Letting, renegotiation of leases and vacancy management','asset.l3':'Business plan and exit strategy for every property','asset.l4':'Coordination of property managers, advisers and financing',
 'dd.lead':'We review the property before you buy or sell, so price and risks are known upfront. Tap the points on the building.','dd.l1':'Technical review: building condition and upcoming maintenance','dd.l2':'Commercial review: leases, rent levels, vacancy and operations','dd.l3':'Complete risk list and assessment of the right price','dd.l4':'Written report as the basis for your decision',
-'drift.lead':'We find the savings in operations without reducing service to tenants.','drift.b1':'Cleaning','drift.b2':'Caretaker','drift.b3':'Energy','drift.b4':'Insurance','drift.before':'Before review','drift.after':'After tender and renegotiation','drift.ex':'Illustrative example','drift.l1':'Review of the operating budget, cost by cost','drift.l2':'Tendering and renegotiation of service contracts such as cleaning, caretaking, energy and insurance','drift.l3':'Before/after statement documenting the effect on the bottom line',
+'drift.lead':'We find the savings in operations without reducing service to tenants.','drift.b1':'Cleaning','drift.b2':'Caretaker','drift.b3':'Energy','drift.b4':'Insurance','drift.before':'Before review','drift.after':'After tender and renegotiation','drift.ex':'Illustrative example','drift.total':'Total saving on operations','drift.l1':'Review of the operating budget, cost by cost','drift.l2':'Tendering and renegotiation of service contracts such as cleaning, caretaking, energy and insurance','drift.l3':'Before/after statement documenting the effect on the bottom line',
 'st.aria':'Our approach','stats.l1':'Years of experience in real estate','stats.l2':'Transactions and due diligence processes','stats.l3':'Days average onboarding time','stats.l4':'Discretion and confidentiality, always',
 'more.eyebrow':'Supporting services','more.sub':'Three services that support our core services.','more.c1':'Tendering of contracts','more.c1p':'Requirements specification, collecting bids, comparing price and terms, negotiation and recommendation.','more.c2':'Project management','more.c2p':'Time, budget and risk, and coordination of advisers, contractors and authorities.','more.c3':'Strategic advisory','more.c3p':'Sparring for the board and management on the direction of the portfolio: buy, hold or sell.',
 'who.eyebrow':'Who we work with','who.c1':'Property investors','who.c1p':'Institutional and private investors and holding companies requiring active management, transaction due diligence and ongoing optimisation.','who.c2':'Property owners','who.c2p':'Owners of commercial and residential properties seeking professional advice on operations, optimisation and strategic decisions.','who.c3':'Real estate organisations','who.c3p':'Companies and funds with real estate assets in need of asset management, project management or strategic sparring.',
 'how.eyebrow':'The process','how.sub':'A direct, trust-based approach. Always with your interests at the centre.','how.s1':'Initial conversation','how.s1p':'We uncover your situation, needs and goals. No obligation, no consultant jargon.','how.s2':'Analysis and scope','how.s2p':'We map out the task and define deliverables. Clear scope from day one.','how.s3':'Execution','how.s3p':'Close dialogue throughout, clear status updates and full transparency.','how.s4':'Handover and follow-up','how.s4p':'Documented and implementable. And we are there afterwards too.',
 'faq.eyebrow':'Questions and answers','faq.h':'Frequently asked questions','faq.q1':'What does Safir Consulting do?','faq.a1':'Safir Consulting provides specialised advisory within real estate, asset management, operational optimisation and due diligence for property investors and owners in Copenhagen and North Zealand. We also help with tendering of contracts, project management, strategic advisory and bookkeeping.','faq.q2':'What is due diligence in a property purchase?','faq.a2':"Due diligence is a systematic review of a property's technical, legal and commercial conditions before a purchase or sale. Safir Consulting carries out due diligence with a focus on risks, potential and correct pricing.",'faq.q3':'What does asset management for real estate involve?','faq.a3':'Asset management is the active management of a property portfolio to maximise returns and minimise risk. It includes tenant relations, operational optimisation, financing structure and exit strategy.','faq.q4':'When does operational optimisation make sense?','faq.a4':'Typically when operating costs rise without better service, when service contracts have not been tendered for years, or before a sale, where lower operating costs can increase the value of the property. Safir Consulting reviews budgets and contracts and documents the effect.',
+'faq.q5':"Which areas does Safir Consulting cover?",'faq.a5':"Safir Consulting is based at Gersonsvej 37 in Hellerup and works mainly in Copenhagen, Hellerup and North Zealand. Assignments elsewhere in Denmark, such as Aarhus, Aalborg and Odense, are handled by agreement.",'faq.q6':"Who is Safir Consulting for?",'faq.a6':"We advise property investors, holding companies, owners of commercial and residential properties, and companies and funds with real estate assets that need asset management, due diligence, operational optimisation, tendering, project management or strategic sparring.",'faq.q7':"How do I get started with Safir Consulting?",'faq.a7':"Book a meeting directly in the calendar or fill out the contact form. We reply within one business day, and the first conversation is free of obligation. We then agree on scope, deliverables and price before work begins.",'faq.q8':"Does Safir Consulting also help with bookkeeping and accounting?",'faq.a8':"Yes. Safir Consulting is an accountant partner with Dinero and Shine (Billy) and handles ongoing bookkeeping, payroll, VAT and year-end closing, everything except the auditor's statement itself. See prices and offers at safirconsulting.dk/regnskab.",
 'contact.eyebrow':'Contact','contact.sub':'Tell us briefly about your property. We will get back to you within one business day.','contact.u1':'Reply within one business day','contact.u2':'No obligation','contact.u3':'Full discretion','contact.cal':'Book a meeting directly in the calendar','contact.or':'or fill out the form','contact.name':'Name','contact.namePh':'Your full name','contact.email':'Email','contact.phone':'Phone','contact.about':'What is it about?','contact.other':'Other','contact.msg':'Message (optional)','contact.msgPh':'Brief description of your situation','contact.submit':'Send message',
 'footer.aria':'Footer','footer.privacy':'Privacy policy','footer.cookies':'Cookie settings','cookie.aria':'Cookie consent','cookie.reject':'Necessary only','cookie.accept':'Accept',
 'alt.asset':'Red brick apartment building with gateway and two trees','alt.dd':'Classic white building with mansard roof and two trees','alt.drift':'Converted red brick factory with chimney','alt.butik':'Building with shops on the ground floor','alt.altan':'Newer residential building with balconies','alt.kontor':'Modern office building','alt.villa':'Modern villa with garden','alt.gul':'Yellow merchant house with red tiled roof','alt.etage':'Classic apartment building with two trees',
@@ -749,8 +772,37 @@ var polys=[[[1440,300],[1500,262],[1672,238],[1672,298],[1560,292]],[[1022,700],
 function inPoly(x,y,vs){var ins=false;for(var i=0,j=vs.length-1;i<vs.length;j=i++){var xi=vs[i][0],yi=vs[i][1],xj=vs[j][0],yj=vs[j][1];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
 var glints=[];polys.forEach(function(v,pi){var xs=v.map(function(q){return q[0]}),ys=v.map(function(q){return q[1]});var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);for(var g=0;g<35;g++){var px,py,n=0;do{px=x0+Math.random()*(x1-x0);py=y0+Math.random()*(y1-y0);n++}while(!inPoly(px,py,v)&&n<50);glints.push({x:px,y:py,ph:Math.random()*6.28,l:pi?2+Math.random()*4:6+Math.random()*16})}});
 var wOn=true;
-function water(t){if(wOn){wx.clearRect(0,0,W,H);glints.forEach(function(g){var a=Math.max(0,Math.sin(t/900+g.ph));wx.strokeStyle='rgba(255,248,230,'+(a*.55)+')';wx.lineWidth=1.6;wx.beginPath();var dx=Math.sin(t/1400+g.ph)*4;wx.moveTo(g.x-g.l/2+dx,g.y);wx.lineTo(g.x+g.l/2+dx,g.y);wx.stroke()})}if(!reduce)requestAnimationFrame(water)}
+function water(t){if(wOn){lifeTick(t);wx.clearRect(0,0,W,H);glints.forEach(function(g){var a=Math.max(0,Math.sin(t/900+g.ph));wx.strokeStyle='rgba(255,248,230,'+(a*.55)+')';wx.lineWidth=1.6;wx.beginPath();var dx=Math.sin(t/1400+g.ph)*4;wx.moveTo(g.x-g.l/2+dx,g.y);wx.lineTo(g.x+g.l/2+dx,g.y);wx.stroke()})}if(!reduce)requestAnimationFrame(water)}
 new IntersectionObserver(function(es){wOn=es[0].isIntersecting}).observe(stage);
+/* liv i byen: fodgængere og biler */
+var NS='http://www.w3.org/2000/svg',life=document.getElementById('life');
+function el(t,at){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);return e}
+var WALK=[
+ {p:[[420,874],[692,874]],sp:15,c:'#3d4a5c',sk:'#e2b994'},
+ {p:[[792,852],[880,800],[985,748]],sp:13,c:'#8a3b2e',sk:'#d9a57f'},
+ {p:[[1098,772],[1150,800],[1205,826]],sp:11,c:'#e8e0cf',sk:'#e7c19e'},
+ {p:[[1010,705],[1065,690],[1112,712]],sp:9,c:'#5a6b4a',sk:'#c89270'},
+ {p:[[905,748],[880,785],[850,830]],sp:12,c:'#b8905a',sk:'#e7c19e'}];
+WALK.forEach(function(w,i){var g=el('g',{});
+  g.appendChild(el('ellipse',{cx:0,cy:0,rx:5,ry:1.6,fill:'rgba(0,0,0,.28)'}));
+  w.l1=el('line',{x1:-1.4,y1:-9,x2:-1.4,y2:0,stroke:'#2a2520','stroke-width':2.2,'stroke-linecap':'round'});
+  w.l2=el('line',{x1:1.4,y1:-9,x2:1.4,y2:0,stroke:'#2a2520','stroke-width':2.2,'stroke-linecap':'round'});
+  g.appendChild(w.l1);g.appendChild(w.l2);
+  g.appendChild(el('rect',{x:-3.6,y:-19,width:7.2,height:11,rx:2.6,fill:w.c}));
+  g.appendChild(el('circle',{cx:0,cy:-21.6,r:2.8,fill:w.sk}));
+  life.appendChild(g);w.g=g;
+  var L=0;w.seg=[];for(var j=1;j<w.p.length;j++){var d=Math.hypot(w.p[j][0]-w.p[j-1][0],w.p[j][1]-w.p[j-1][1]);w.seg.push(d);L+=d}w.L=L;w.off=(i*97)%L});
+function posOn(w,d){for(var j=0;j<w.seg.length;j++){if(d<=w.seg[j]){var t=d/w.seg[j],a=w.p[j],b=w.p[j+1];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}d-=w.seg[j]}return w.p[w.p.length-1]}
+var CARS=[{a:[287,673],b:[-30,859],sp:42,delay:0,f:''},{a:[287,673],b:[-30,859],sp:50,delay:9,f:'brightness(2.1) saturate(.5)'}];
+CARS.forEach(function(c){var g=el('g',{opacity:0}),im=el('image',{href:'img/bil.webp',x:-31,y:-22,width:62,height:44});if(c.f)im.setAttribute('style','filter:'+c.f);g.appendChild(im);life.appendChild(g);c.g=g;c.L=Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1])});
+function lifeTick(t){var sec=t/1000;
+  WALK.forEach(function(w){var d=(sec*w.sp+w.off)%(2*w.L),fw=d<w.L;var q=posOn(w,fw?d:2*w.L-d);
+    var sw=Math.sin(sec*w.sp*.55)*2.6;w.l1.setAttribute('x2',-1.4+sw);w.l2.setAttribute('x2',1.4-sw);
+    w.g.setAttribute('transform','translate('+q[0].toFixed(1)+','+q[1].toFixed(1)+')')});
+  CARS.forEach(function(c){var cyc=c.L/c.sp+12,tt=(sec+c.delay)%cyc,k=tt*c.sp/c.L;
+    if(k>1){c.g.setAttribute('opacity',0);return}
+    var x=c.a[0]+(c.b[0]-c.a[0])*k,y=c.a[1]+(c.b[1]-c.a[1])*k;
+    c.g.setAttribute('opacity',Math.min(1,k*6,(1-k)*5).toFixed(2));c.g.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')')})}
 requestAnimationFrame(water);
 
 /* ---------- KAPITLER ---------- */
@@ -761,7 +813,13 @@ function showTip(i){ddIdx=i;var d=DD[LANG]||DD.da;tip.querySelector('.k').textCo
 hs.forEach(function(b){b.addEventListener('click',function(){showTip(+b.dataset.i)})});
 var sm=document.getElementById('smoke');
 for(var q=0;q<9;q++){var pf=document.createElement('div');pf.className='puff';var sz=34+Math.random()*18;pf.style.width=pf.style.height=sz+'px';pf.style.left='calc(80.5% - '+sz/2+'px)';pf.style.top=(-sz/2)+'px';pf.style.animationDelay=(q*.68)+'s';sm.appendChild(pf)}
-var barsDone=false;function bars(){if(barsDone)return;barsDone=true;document.querySelectorAll('.track u').forEach(function(u){u.style.width=u.dataset.w+'%'})}
+function bars(){}
+var barsEl=document.getElementById('bars'),bus=barsEl.querySelectorAll('.track u'),bss=barsEl.querySelectorAll('.bar s'),tot=document.getElementById('totalSave');
+function barScroll(){var r=barsEl.getBoundingClientRect(),vh=innerHeight;if(r.bottom<-50||r.top>vh+50)return;
+  var k=Math.min(1,Math.max(0,(vh*.95-r.top)/(vh*.55)));k=k*k*(3-2*k);var sum=0;
+  bus.forEach(function(u,i){var w=+u.dataset.w,cur=100-(100-w)*k;u.style.width=cur+'%';var sv=Math.round((100-w)*k);sum+=sv;bss[i].textContent=(sv?'−':'')+sv+' %'});
+  tot.textContent=(sum?'−':'')+Math.round(sum/bus.length)+' %'}
+addEventListener('scroll',function(){requestAnimationFrame(barScroll)},{passive:true});addEventListener('resize',barScroll);barScroll();
 
 /* levende ejendom: vinduer tænder og porten åbner, styret af scroll */
 var WINS=[];
@@ -786,7 +844,7 @@ function makeLive(bld){
 }
 function liveSet(o,P){if(!o||Math.abs(P-o.last)<.004)return;o.last=P;
   o.els.forEach(function(e){e.el.style.opacity=Math.min(1,Math.max(0,(P-e.t)*7))*.82});
-  var g=Math.min(1,Math.max(0,(P-.35)/.55));
+  var g=Math.min(1,Math.max(0,(P-.62)/.38));g=g*g*(3-2*g);
   o.lamp.style.opacity=Math.min(1,P*2.2);o.gin.style.opacity=g;
   o.leaves.forEach(function(l){l[0].style.transform='rotateY('+(l[1]*-78*g)+'deg)';l[0].style.filter='brightness('+(1-.35*g)+')'});
 }
@@ -794,7 +852,7 @@ window.liveSet=liveSet;
 var lensLive=makeLive(document.getElementById('lensImg')),assetLive=makeLive(document.getElementById('assetBld'));
 liveSet(lensLive,0);liveSet(assetLive,.45);
 function assetScroll(){var r=document.getElementById('assetBld').getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;
-  var v=Math.min(1,Math.max(0,1-((r.top+r.height/2)-vh*.5)/(vh*.55)));liveSet(assetLive,.45+.55*v)}
+  var v=Math.min(1,Math.max(0,(vh-r.top)/(vh*.6+r.height*.9)));liveSet(assetLive,.4+.6*v)}
 addEventListener('scroll',function(){requestAnimationFrame(assetScroll)},{passive:true});assetScroll();
 frame();
 
@@ -825,12 +883,12 @@ etCard.addEventListener('mouseenter',function(){etLight(true)});etCard.addEventL
 var road=document.getElementById('road');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){road.classList.add('in');o.disconnect()}},{threshold:.35}).observe(road);
 
 /* nøgletal tæller op */
-var st=document.getElementById('stats'),nums=st.querySelectorAll('b[data-to]'),counted=false;
-function countUp(){if(counted)return;counted=true;nums.forEach(function(b,i){var to=+b.dataset.to,sfx=b.dataset.sfx,dur=1800+i*150,t0=null;
-  if(reduce){b.textContent=to+sfx;return}
-  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e)+sfx;if(k<1)requestAnimationFrame(step)}
-  b.textContent='0'+sfx;requestAnimationFrame(step)})}
-new IntersectionObserver(function(es){if(es[0].isIntersecting)countUp()},{threshold:.4}).observe(st);
+var st=document.getElementById('stats'),nums=st.querySelectorAll('b[data-to]'),runId=0;
+function setZero(){nums.forEach(function(b){b.textContent='0'+b.dataset.sfx})}
+function countUp(){var id=++runId;nums.forEach(function(b,i){var to=+b.dataset.to,sfx=b.dataset.sfx,dur=1900+i*200,t0=null;
+  function step(t){if(id!==runId)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e)+sfx;if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step)})}
+if(!reduce){setZero();new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)countUp();else{runId++;setZero()}})},{threshold:.15}).observe(st)}
 
 /* skumring: vinduer tænder */
 var lc=document.getElementById('lights'),lx=lc.getContext('2d'),L=[],lit=false;
