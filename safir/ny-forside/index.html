@@ -451,6 +451,25 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
   <div class="stage" id="stage">
     <div class="cam" id="cam">
       <img id="cityImg" src="img/by.jpg?v=20261209" width="1672" height="941" fetchpriority="high" alt="Luftfoto af en dansk by med etageejendomme, en gammel fabrik, en plads med springvand og havnen i baggrunden" data-i18n-alt="hero.alt">
+      <svg id="sway" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none">
+        <defs>
+          <radialGradient id="fe"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="mPar" maskUnits="userSpaceOnUse"><ellipse cx="348" cy="808" rx="56" ry="17" fill="url(#fe)"/></mask>
+          <mask id="mPl" maskUnits="userSpaceOnUse"><ellipse cx="1572" cy="604" rx="38" ry="30" fill="url(#fe)"/></mask>
+        </defs>
+        <g mask="url(#mPar)"><g id="par"><image href="img/by.jpg?v=20261209" width="1672" height="941"/></g></g>
+        <g mask="url(#mPl)"><g id="pla"><image href="img/by.jpg?v=20261209" width="1672" height="941"/></g></g>
+      </svg>
+      <svg id="glow" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none;mix-blend-mode:screen">
+        <defs>
+          <radialGradient id="lampG"><stop offset="0" stop-color="#ffd890" stop-opacity=".95"/><stop offset=".35" stop-color="#ffbe68" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient>
+          <linearGradient id="glintG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="-90"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="glassC"><rect x="1200" y="625" width="42" height="215"/><rect x="1267" y="635" width="38" height="260"/><rect x="1305" y="540" width="240" height="90"/><rect x="1545" y="555" width="40" height="45"/></clipPath>
+        </defs>
+        <g id="winGlow"></g>
+        <g clip-path="url(#glassC)"><rect id="glint" x="1100" y="500" width="700" height="460" fill="url(#glintG)"/></g>
+        <g id="lamps"></g>
+      </svg>
       <canvas id="water" width="1672" height="941" aria-hidden="true"></canvas>
       <svg viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none"><g id="life"></g></svg>
       <div class="trees" id="trees" aria-hidden="true"></div>
@@ -865,7 +884,7 @@ function fountain(t){var sec=t/1000,cx=1046;wx.fillStyle='rgba(255,255,255,.85)'
   for(var j=0;j<56;j++){var b=((sec*1.25+j*.618)%1),th2=Math.PI*(.05+.9*(j/34)),x0=cx+Math.cos(th2)*14,y0=692+Math.sin(th2)*3.2,x2=x0+Math.cos(th2)*b*5,y2=y0+b*b*25;wx.globalAlpha=.85*(1-b*.5);wx.fillRect(x2-.7,y2-1.5,1.5,3+b*3)}
   wx.globalAlpha=1;wx.lineWidth=.9;for(var k=0;k<3;k++){var c=((sec*.45+k/3)%1);wx.strokeStyle='rgba(255,255,255,'+(.65*(1-c))+')';wx.beginPath();wx.ellipse(1045,723,8+c*32,(8+c*32)*.24,0,0,6.283);wx.stroke()}}
 function wakes(){BOATS.forEach(function(o){if(!o.x||o.k>1)return;var dir=o.b[0]<o.a[0]?1:-1;wx.strokeStyle='rgba(255,255,255,.5)';wx.lineWidth=1;for(var i=1;i<4;i++){wx.globalAlpha=.55/i;wx.beginPath();wx.moveTo(o.x+dir*(10+i*8),o.y+3+i*1.4);wx.lineTo(o.x+dir*(4+i*8),o.y+5);wx.stroke()}wx.globalAlpha=1})}
-function water(t){if(wOn){lifeTick(t);wx.clearRect(0,0,W,H);smoke(t);fountain(t);wakes();glints.forEach(function(g){var a=Math.max(0,Math.sin(t/900+g.ph));wx.strokeStyle='rgba(255,248,230,'+(a*.55)+')';wx.lineWidth=1.6;wx.beginPath();var dx=Math.sin(t/1400+g.ph)*4;wx.moveTo(g.x-g.l/2+dx,g.y);wx.lineTo(g.x+g.l/2+dx,g.y);wx.stroke()})}if(!reduce)requestAnimationFrame(water)}
+function water(t){if(wOn){lifeTick(t);glowTick(t/1000);wx.clearRect(0,0,W,H);smoke(t);fountain(t);wakes();drawLeaves(t);drawBirds(t);glints.forEach(function(g){var a=Math.max(0,Math.sin(t/900+g.ph));wx.strokeStyle='rgba(255,248,230,'+(a*.55)+')';wx.lineWidth=1.6;wx.beginPath();var dx=Math.sin(t/1400+g.ph)*4;wx.moveTo(g.x-g.l/2+dx,g.y);wx.lineTo(g.x+g.l/2+dx,g.y);wx.stroke()})}if(!reduce)requestAnimationFrame(water)}
 new IntersectionObserver(function(es){wOn=es[0].isIntersecting}).observe(stage);
 /* liv i byen: fodgængere og biler */
 var NS='http://www.w3.org/2000/svg',life=document.getElementById('life');
@@ -911,8 +930,33 @@ function peopleTick(sec){
   var c=(sec%9)/9,lift=c<.25?Math.sin(c/.25*Math.PI):0;balG.setAttribute('transform','translate(510,'+(625-.5*lift).toFixed(2)+')');
   var w=(sec%16)/16,op=w<.1?w/.1:w<.7?1:w>.85?0:(0.85-w)/.15;
   pane.setAttribute('opacity',(op*.95).toFixed(2));pane.setAttribute('x',(580-8.5*op).toFixed(2));shade.setAttribute('opacity',(op*.85).toFixed(2));shade.setAttribute('width',(8.5*op).toFixed(2));shade.setAttribute('x',(580-8.5*op).toFixed(2));
+  if(op>.05){var cw=8.2*op,xx=580-cw,wv=Math.sin(sec*2.4)*1.6;curt.setAttribute('d','M'+xx.toFixed(1)+' 590 L'+(xx+cw*.55+wv).toFixed(1)+' 590 Q'+(xx+cw*.4-wv).toFixed(1)+' 612 '+(xx+cw*.6+wv*.8).toFixed(1)+' 633 L'+xx.toFixed(1)+' 633 Z');curt.setAttribute('opacity',(op*.85).toFixed(2))}else curt.setAttribute('opacity',0);
   var L=RP.length,t=(sec*.06)%L,i=Math.floor(t),f=t-i,a=RP[i],b=RP[(i+1)%L],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
   var idle=(sec%22)>17;if(idle){x=1585;y=616}var dr=x>roofX+.01?1:x<roofX-.01?-1:(roofG.dr||1);roofG.dr=dr;roofX=x;roofG.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');roofIn.setAttribute('transform','scale('+dr+',1)')}
+/* vinduer der tænder og dæmpes, lygtepæle der gløder, glimt i glas, parasol og planter i vinden */
+var CWIN=[[314,572,11,41],[362,577,23,41],[432,582,21,38],[499,587,21,36],[620,593,18,40],[314,647,11,43],[362,653,23,42],[432,659,21,38],[499,664,21,38],[572,667,17,43],[620,669,18,43],[572,758,21,64],[619,760,21,64],
+ [960,330,14,22],[995,330,14,22],[1035,330,14,22],[1100,420,14,24]];
+var wg=document.getElementById('winGlow');CWIN.forEach(function(w,i){var r=el('rect',{x:w[0],y:w[1],width:w[2],height:w[3],fill:'#ffc979',opacity:0});wg.appendChild(r);w.el=r;w.ph=(i*2.39)%6.28;w.per=18+((i*7)%11)*3});
+var LAMPS=[[700,787,13],[852,732,10],[1074,772,11],[1059,871,13],[932,647,9],[1074,632,9],[414,765,8],[474,772,8],[536,776,8],[735,747,7],[1252,800,8]];
+var lg=document.getElementById('lamps');LAMPS.forEach(function(l,i){var c=el('circle',{cx:l[0],cy:l[1],r:l[2],fill:'url(#lampG)',opacity:.4});lg.appendChild(c);l.el=c;l.ph=i*1.7});
+var glint=document.getElementById('glint'),par=document.getElementById('par'),pla=document.getElementById('pla');
+function glowTick(sec){
+  CWIN.forEach(function(w){var v=Math.sin(sec*6.283/w.per+w.ph);var o=Math.max(0,(v-.55)/.45);w.el.setAttribute('opacity',(o*.55).toFixed(3))});
+  LAMPS.forEach(function(l){var o=.38+.14*Math.sin(sec*1.1+l.ph)+.06*Math.sin(sec*7.3+l.ph*3);if(Math.sin(sec*.37+l.ph)>.985)o*=.35;l.el.setAttribute('opacity',o.toFixed(3))});
+  var gx=((sec*55+camX*.6)%900)-300;glint.setAttribute('x',(1000+gx).toFixed(1));
+  var a=Math.sin(sec*.9)*0.9+Math.sin(sec*2.3)*0.3;par.setAttribute('transform','rotate('+a.toFixed(3)+' 348 850)');
+  var b=Math.sin(sec*1.3+1)*1.6+Math.sin(sec*3.1)*.4;pla.setAttribute('transform','translate(1572 632) skewX('+b.toFixed(3)+') translate(-1572 -632)');
+}
+/* gardin i det åbne vindue */
+var curt=el('path',{d:'',fill:'#f4ead6',opacity:0});winG.appendChild(curt);
+/* faldende blade og fugle der letter fra træerne */
+var LEAFSRC=[[800,730,210],[780,500,150],[670,285,140],[1110,455,100],[0,790,430],[1200,340,130]],leaves=[];
+for(var li=0;li<16;li++){var sct=LEAFSRC[li%LEAFSRC.length];leaves.push({sx:sct[0],sy:sct[1],w:sct[2],ph:li*.77,sp:.06+(li%5)*.012,dur:7+(li%4)*2})}
+function drawLeaves(t){var sec=t/1000;leaves.forEach(function(l){var k=((sec+l.ph*3)%l.dur)/l.dur;var x=l.sx+((l.ph*137)%l.w)+Math.sin(sec*1.6+l.ph)*8+k*18,y=l.sy+20+k*95;
+  wx.save();wx.globalAlpha=Math.min(1,k*6,(1-k)*4)*.85;wx.translate(x,y);wx.rotate(Math.sin(sec*2.2+l.ph)*1.2);wx.fillStyle=l.ph%2>1?'#b9a64a':'#8fa046';wx.beginPath();wx.ellipse(0,0,2.2,1.1,0,0,6.283);wx.fill();wx.restore()})}
+var flock=[0,1,2,3,4].map(function(i){return {dx:i*7-(i%2)*4,dy:(i%3)*5,ph:i*.4}});
+function drawBirds(t){var sec=t/1000,cyc=sec%24;if(cyc>7)return;var k=cyc/7;
+  flock.forEach(function(b){var x=740+b.dx+k*520,y=300+b.dy-k*230-Math.sin(k*3)*20,f=Math.sin(sec*14+b.ph);wx.globalAlpha=Math.min(1,k*10,(1-k)*5)*.8;wx.strokeStyle='#3a332b';wx.lineWidth=1.1;wx.beginPath();wx.moveTo(x-4,y-f*2);wx.quadraticCurveTo(x-2,y-1,x,y);wx.quadraticCurveTo(x+2,y-1,x+4,y-f*2);wx.stroke()});wx.globalAlpha=1}
 var BOATS=[{a:[1582,268],b:[1468,274],sp:5,off:0,sc:.6},{a:[1470,281],b:[1580,277],sp:4,off:14,sc:.5}];
 BOATS.forEach(function(o){var g=el('g',{opacity:0}),im=el('image',{href:'img/liv/baad.webp?v=20261209',x:-20,y:-11,width:40,height:22});var dir=o.b[0]<o.a[0]?1:-1;im.setAttribute('transform','scale('+(dir*o.sc)+','+o.sc+')');g.appendChild(im);life.insertBefore(g,life.firstChild);o.g=g;o.L=Math.hypot(o.b[0]-o.a[0],o.b[1]-o.a[1])});
 /* træer der svajer meget let */
