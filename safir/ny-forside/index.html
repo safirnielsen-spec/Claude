@@ -451,16 +451,8 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
   <div class="stage" id="stage">
     <div class="cam" id="cam">
       <img id="cityImg" src="img/by.jpg?v=20261209" width="1672" height="941" fetchpriority="high" alt="Luftfoto af en dansk by med etageejendomme, en gammel fabrik, en plads med springvand og havnen i baggrunden" data-i18n-alt="hero.alt">
-      <svg id="sway" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none">
-        <defs>
-          <radialGradient id="fe"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-          <mask id="mPar" maskUnits="userSpaceOnUse"><ellipse cx="348" cy="808" rx="56" ry="17" fill="url(#fe)"/></mask>
-          <mask id="mPl" maskUnits="userSpaceOnUse"><ellipse cx="1572" cy="604" rx="38" ry="30" fill="url(#fe)"/></mask>
-        </defs>
-        <g mask="url(#mPar)"><g id="par"><image href="img/by.jpg?v=20261209" width="1672" height="941"/></g></g>
-        <g mask="url(#mPl)"><g id="pla"><image href="img/by.jpg?v=20261209" width="1672" height="941"/></g></g>
-      </svg>
-      <svg id="glow" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none;mix-blend-mode:screen">
+      <div class="trees" aria-hidden="true"><img id="par" src="img/liv/parasol.webp?v=20261209" alt="" style="left:288px;top:787px;width:120px;height:42px;animation:none;transform-origin:60px 63px"><img id="pla" src="img/liv/planter.webp?v=20261209" alt="" style="left:1530px;top:570px;width:84px;height:68px;animation:none;transform-origin:42px 62px"></div>
+      <svg id="glow" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none">
         <defs>
           <radialGradient id="lampG"><stop offset="0" stop-color="#ffd890" stop-opacity=".95"/><stop offset=".35" stop-color="#ffbe68" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></radialGradient>
           <linearGradient id="glintG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="-90"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -941,11 +933,11 @@ var LAMPS=[[700,787,13],[852,732,10],[1074,772,11],[1059,871,13],[932,647,9],[10
 var lg=document.getElementById('lamps');LAMPS.forEach(function(l,i){var c=el('circle',{cx:l[0],cy:l[1],r:l[2],fill:'url(#lampG)',opacity:.4});lg.appendChild(c);l.el=c;l.ph=i*1.7});
 var glint=document.getElementById('glint'),par=document.getElementById('par'),pla=document.getElementById('pla');
 function glowTick(sec){
-  CWIN.forEach(function(w){var v=Math.sin(sec*6.283/w.per+w.ph);var o=Math.max(0,(v-.55)/.45);w.el.setAttribute('opacity',(o*.55).toFixed(3))});
+  CWIN.forEach(function(w){var v=Math.sin(sec*6.283/w.per+w.ph);var o=Math.max(0,(v-.55)/.45);w.el.setAttribute('opacity',(o*.28).toFixed(3))});
   LAMPS.forEach(function(l){var o=.38+.14*Math.sin(sec*1.1+l.ph)+.06*Math.sin(sec*7.3+l.ph*3);if(Math.sin(sec*.37+l.ph)>.985)o*=.35;l.el.setAttribute('opacity',o.toFixed(3))});
   var gx=((sec*55+camX*.6)%900)-300;glint.setAttribute('x',(1000+gx).toFixed(1));
-  var a=Math.sin(sec*.9)*0.9+Math.sin(sec*2.3)*0.3;par.setAttribute('transform','rotate('+a.toFixed(3)+' 348 850)');
-  var b=Math.sin(sec*1.3+1)*1.6+Math.sin(sec*3.1)*.4;pla.setAttribute('transform','translate(1572 632) skewX('+b.toFixed(3)+') translate(-1572 -632)');
+  var a=Math.sin(sec*.9)*0.9+Math.sin(sec*2.3)*0.3;par.style.transform='rotate('+a.toFixed(3)+'deg)';
+  var b=Math.sin(sec*1.3+1)*1.6+Math.sin(sec*3.1)*.4;pla.style.transform='skewX('+b.toFixed(3)+'deg)';
 }
 /* gardin i det åbne vindue */
 var curt=el('path',{d:'',fill:'#f4ead6',opacity:0});winG.appendChild(curt);
