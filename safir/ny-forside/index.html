@@ -151,7 +151,8 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-it
 }
 
 /* BYEN */
-#byen{position:relative;height:460vh}
+#byen{position:relative;height:560vh}
+#veil{position:fixed;inset:0;z-index:58;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .5s ease}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9cdb7}
 .cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 #cityImg{width:1672px;height:941px;max-width:none;user-select:none;-webkit-user-drag:none}
@@ -196,6 +197,10 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-it
 .chap ul{list-style:none;margin-top:22px}
 .chap li{position:relative;padding:7px 0 7px 24px;color:var(--muted);font-size:14.5px;border-bottom:1px solid var(--line)}
 .chap li::before{content:'';position:absolute;left:0;top:1.05em;width:10px;height:10px;border-radius:50%;background:var(--olive)}
+.chap-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.loc{position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;flex:none;background:#d9cdb7;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--amber-l),0 10px 24px rgba(37,29,22,.18)}
+.loc img{position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none;transform-origin:0 0;will-change:transform}
+.loc-cap{font-size:12px;color:var(--muted);margin-top:2px}
 .num{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:var(--sage);letter-spacing:2px}
 .cta-link{display:inline-block;margin-top:24px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive);border-bottom:1px solid var(--olive);padding-bottom:2px}
 @media(max-width:900px){.chap{padding:70px 0}.chap-in,.chap.rev .chap-in{grid-template-columns:1fr;gap:30px}.chap.rev .bstage{order:0}}
@@ -493,7 +498,7 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
     <div class="chip" style="right:0;top:70%"><b><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></b><span><span data-i18n="asset.c4">Forvaltere og finansiering</span><small data-i18n="asset.c4s">Vi koordinerer alle parter</small></span></div>
   </div>
   <div>
-    <div class="num">01 / 03</div>
+    <div class="chap-head"><div class="loc" data-x="1000" data-y="385" data-r="160" aria-hidden="true"><img src="img/by.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><div><div class="num">01 / 03</div><div class="loc-cap" data-i18n="loc.cap">Her i byen</div></div></div>
     <div class="eyebrow" style="margin-top:8px" data-i18n="core">Kerneydelse</div>
     <h2 id="h-asset" data-i18n-html="asset.h">Asset management <em>af ejendomsporteføljer</em></h2>
     <p class="lead" data-i18n="asset.lead">Vi styrer jeres ejendomsportefølje, så afkastet stiger og risikoen falder.</p>
@@ -519,7 +524,7 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
     <button class="hs" type="button" style="left:50%;top:88%" data-i="4">5</button>
   </div>
   <div>
-    <div class="num">02 / 03</div>
+    <div class="chap-head"><div class="loc" data-x="560" data-y="640" data-r="200" aria-hidden="true"><img src="img/by.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><div><div class="num">02 / 03</div><div class="loc-cap" data-i18n="loc.cap">Her i byen</div></div></div>
     <div class="eyebrow" style="margin-top:8px" data-i18n="core">Kerneydelse</div>
     <h2 id="h-dd" data-i18n-html="dd.h">Due diligence <em>før køb og salg af ejendom</em></h2>
     <p class="lead" data-i18n="dd.lead">Vi gennemgår ejendommen, før I køber eller sælger, så pris og risici er kendt på forhånd. Tryk på punkterne på huset.</p>
@@ -539,7 +544,7 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
     <div class="bld"><img src="img/drift.webp" width="760" height="658" loading="lazy" decoding="async" alt="Ombygget fabriksbygning i rød mursten med skorsten" data-i18n-alt="alt.drift"><img class="tr" src="img/drift-trae.webp" width="760" height="658" loading="lazy" decoding="async" alt=""><div class="smoke" id="smoke" aria-hidden="true"></div></div>
   </div>
   <div>
-    <div class="num">03 / 03</div>
+    <div class="chap-head"><div class="loc" data-x="150" data-y="470" data-r="140" aria-hidden="true"><img src="img/by.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></div><div><div class="num">03 / 03</div><div class="loc-cap" data-i18n="loc.cap">Her i byen</div></div></div>
     <div class="eyebrow" style="margin-top:8px" data-i18n="core">Kerneydelse</div>
     <h2 id="h-drift" data-i18n-html="drift.h">Driftsoptimering <em>af ejendomme</em></h2>
     <p class="lead" data-i18n="drift.lead">Vi finder besparelserne i driften uden at forringe servicen til lejerne.</p>
@@ -675,6 +680,8 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
   <a href="#kontakt"><em data-i18n="rail.contact">Kontakt</em></a>
 </div>
 
+<div id="veil" aria-hidden="true"></div>
+
 <!-- SPROGVALG -->
 <div id="langPick" role="dialog" aria-modal="true" aria-labelledby="lpTitle">
   <div class="lp-card">
@@ -707,7 +714,7 @@ var EN={
 'how.eyebrow':'The process','how.sub':'A direct, trust-based approach. Always with your interests at the centre.','how.s1':'Initial conversation','how.s1p':'We uncover your situation, needs and goals. No obligation, no consultant jargon.','how.s2':'Analysis and scope','how.s2p':'We map out the task and define deliverables. Clear scope from day one.','how.s3':'Execution','how.s3p':'Close dialogue throughout, clear status updates and full transparency.','how.s4':'Handover and follow-up','how.s4p':'Documented and implementable. And we are there afterwards too.',
 'faq.eyebrow':'Questions and answers','faq.h':'Frequently asked questions','faq.q1':'What does Safir Consulting do?','faq.a1':'Safir Consulting provides specialised advisory within real estate, asset management, operational optimisation and due diligence for property investors and owners in Copenhagen and North Zealand. We also help with tendering of contracts, project management, strategic advisory and bookkeeping.','faq.q2':'What is due diligence in a property purchase?','faq.a2':"Due diligence is a systematic review of a property's technical, legal and commercial conditions before a purchase or sale. Safir Consulting carries out due diligence with a focus on risks, potential and correct pricing.",'faq.q3':'What does asset management for real estate involve?','faq.a3':'Asset management is the active management of a property portfolio to maximise returns and minimise risk. It includes tenant relations, operational optimisation, financing structure and exit strategy.','faq.q4':'When does operational optimisation make sense?','faq.a4':'Typically when operating costs rise without better service, when service contracts have not been tendered for years, or before a sale, where lower operating costs can increase the value of the property. Safir Consulting reviews budgets and contracts and documents the effect.',
 'faq.q5':"Which areas does Safir Consulting cover?",'faq.a5':"Safir Consulting is based at Gersonsvej 37 in Hellerup and works mainly in Copenhagen, Hellerup and North Zealand. Assignments elsewhere in Denmark, such as Aarhus, Aalborg and Odense, are handled by agreement.",'faq.q6':"Who is Safir Consulting for?",'faq.a6':"We advise property investors, holding companies, owners of commercial and residential properties, and companies and funds with real estate assets that need asset management, due diligence, operational optimisation, tendering, project management or strategic sparring.",'faq.q7':"How do I get started with Safir Consulting?",'faq.a7':"Book a meeting directly in the calendar or fill out the contact form. We reply within one business day, and the first conversation is free of obligation. We then agree on scope, deliverables and price before work begins.",'faq.q8':"Does Safir Consulting also help with bookkeeping and accounting?",'faq.a8':"Yes. Safir Consulting is an accountant partner with Dinero and Shine (Billy) and handles ongoing bookkeeping, payroll, VAT and year-end closing, everything except the auditor's statement itself. See prices and offers at safirconsulting.dk/regnskab.",
-'idx.eyebrow':'Core services','rail.aria':'Chapters','rail.city':'The city','rail.faq':'Questions','rail.contact':'Contact',
+'idx.eyebrow':'Core services','loc.cap':'Here in the city','rail.aria':'Chapters','rail.city':'The city','rail.faq':'Questions','rail.contact':'Contact',
 'contact.eyebrow':'Contact','contact.sub':'Tell us briefly about your property. We will get back to you within one business day.','contact.u1':'Reply within one business day','contact.u2':'No obligation','contact.u3':'Full discretion','contact.cal':'Book a meeting directly in the calendar','contact.or':'or fill out the form','contact.name':'Name','contact.namePh':'Your full name','contact.email':'Email','contact.phone':'Phone','contact.about':'What is it about?','contact.other':'Other','contact.msg':'Message (optional)','contact.msgPh':'Brief description of your situation','contact.submit':'Send message',
 'footer.aria':'Footer','footer.privacy':'Privacy policy','footer.cookies':'Cookie settings','cookie.aria':'Cookie consent','cookie.reject':'Necessary only','cookie.accept':'Accept',
 'alt.asset':'Red brick apartment building with gateway and two trees','alt.dd':'Classic white building with mansard roof and two trees','alt.drift':'Converted red brick factory with chimney','alt.butik':'Building with shops on the ground floor','alt.altan':'Newer residential building with balconies','alt.kontor':'Modern office building','alt.villa':'Modern villa with garden','alt.gul':'Yellow merchant house with red tiled roof','alt.etage':'Classic apartment building with two trees',
@@ -780,7 +787,8 @@ function closeMenu(){links.classList.remove('open');burger.classList.remove('ope
 burger.addEventListener('click',function(){var o=links.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',String(o))});
 links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
-document.querySelectorAll('[data-go]').forEach(function(el){el.addEventListener('click',function(){document.getElementById(el.dataset.go).scrollIntoView({behavior:'smooth'})})});
+var GO={'asset':[1000,385,160],'due-diligence':[560,640,200],'driftsoptimering':[150,470,140]};
+document.querySelectorAll('[data-go]').forEach(function(el){el.addEventListener('click',function(){var g=GO[el.dataset.go];if(g)fly(el.dataset.go,g[0],g[1],g[2]);else document.getElementById(el.dataset.go).scrollIntoView({behavior:'smooth'})})});
 
 /* ---------- BYEN: KAMERA ---------- */
 var W=1672,H=941,sec=document.getElementById('byen'),cam=document.getElementById('cam'),stage=document.getElementById('stage');
@@ -791,28 +799,45 @@ var lens=document.getElementById('lens'),lensImg=document.getElementById('lensIm
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function lerp(a,b,t){return a+(b-a)*t}
 function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))}
-var K=[[0,836,0,1],[.14,836,0,1],[.36,640,520,1],[.5,640,520,1],[.78,1000,385,0],[1,1000,385,0]];
+/* kameratur: oversigt -> drift -> due diligence -> asset -> zoom ind i linsen */
+var K=[[0,836,470,1],[.08,836,470,1],[.2,150,470,1.7],[.28,150,470,1.7],[.38,560,640,1.55],[.46,560,640,1.55],[.56,1000,385,1.7],[.62,1000,385,1.7],[.8,1000,385,0],[1,1000,385,0]];
+var WIN=[[.48,.8],[.33,.5],[.15,.33]]; /* hvornår hver ring er i fokus: asset, dd, drift */
+var camX=836,camY=470,camS=1,flying=false;
 function frame(){
+  if(flying)return;
   var vw=innerWidth,vh=innerHeight,rect=sec.getBoundingClientRect(),total=sec.offsetHeight-vh,p=Math.min(1,Math.max(0,-rect.top/total));
   if(rect.bottom<0)return;
   var s0=Math.max(vw/W,vh/H),zRing=Math.max(1,(Math.min(vw,vh)*.78)/(320*s0));
   var i=0;while(i<K.length-2&&p>K[i+1][0])i++;
   var a=K[i],b=K[i+1],t=ease(seg(p,a[0],b[0]));
-  var z=lerp(a[3]||zRing,b[3]||zRing,t),x=lerp(a[1],b[1],t),y=lerp(a[2],b[2],t),s=s0*z;
+  var za=a[3]||zRing,zb=b[3]||zRing,z=Math.exp(lerp(Math.log(za),Math.log(zb),t)),x=lerp(a[1],b[1],t),y=lerp(a[2],b[2],t),s=s0*z;
   var tx=Math.min(0,Math.max(vw-W*s,vw/2-x*s)),ty=Math.min(0,Math.max(vh-H*s,vh/2-y*s));
+  camX=(vw/2-tx)/s;camY=(vh/2-ty)/s;camS=s;
   cam.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
-  var ft=1-seg(p,.05,.2);title.style.opacity=ft;title.style.visibility=ft<.02?'hidden':'visible';stage.style.setProperty('--fade',ft);title.style.transform='translateY('+(40*(1-ft))+'px)';
-  hint.style.opacity=1-seg(p,0,.06);sky.style.opacity=1-seg(p,.4,.6);
-  var pv=seg(p,.18,.26)*(1-seg(p,.58,.66));
-  pins.forEach(function(q){q[0].style.left=(tx+q[1]*s)+'px';q[0].style.top=(ty+(q[2]-q[3])*s-10)+'px';q[0].style.opacity=pv;q[0].style.visibility=pv<.02?'hidden':'visible'});
-  rings[0].classList.toggle('on',p>.2&&p<.8);rings[1].classList.toggle('on',p>.2&&p<.6);rings[2].classList.toggle('on',p>.2&&p<.6);
-  var lo=seg(p,.16,.3);lr.forEach(function(c){c.style.opacity=lo});
+  var ft=1-seg(p,.03,.12);title.style.opacity=ft;title.style.visibility=ft<.02?'hidden':'visible';stage.style.setProperty('--fade',ft);title.style.transform='translateY('+(40*(1-ft))+'px)';
+  hint.style.opacity=1-seg(p,0,.05);sky.style.opacity=1-seg(p,.5,.7);
+  var base=seg(p,.06,.14)*(1-seg(p,.7,.78));
+  pins.forEach(function(q,k){var w=WIN[k],foc=seg(p,w[0]-.03,w[0]+.02)*(1-seg(p,w[1]-.02,w[1]+.03));var o=Math.max(base*.55,foc);
+    q[0].style.left=(tx+q[1]*s)+'px';q[0].style.top=(ty+(q[2]-q[3])*s-10)+'px';q[0].style.opacity=o;q[0].style.visibility=o<.02?'hidden':'visible';q[0].style.transform='translate(-50%,-100%) scale('+(.88+.12*foc)+')';
+    rings[k].classList.toggle('on',foc>.5);lr[k].style.opacity=Math.max(base*.5,foc)});
   var lt=seg(p,.8,.97),cx=tx+1000*s,cy=ty+385*s,r0=160*s,rMax=Math.hypot(Math.max(cx,vw-cx),Math.max(cy,vh-cy));
   var rr=lt<=0?0:lerp(r0,rMax,ease(lt));lens.style.clipPath='circle('+rr+'px at '+cx+'px '+cy+'px)';
   lensRing.style.width=lensRing.style.height=(2*rr)+'px';lensRing.style.left=(cx-rr)+'px';lensRing.style.top=(cy-rr)+'px';lensRing.style.opacity=lt>0&&lt<1?Math.min(1,lt*6,(1-lt)*3):0;
   ks.forEach(function(k,i){var v=ease(seg(p,.86+i*.02,.93+i*.02));k.style.opacity=v;k.style.transform='translateY('+(18*(1-v))+'px)'});
   lensImg.style.opacity=seg(p,.9,1);skip.style.opacity=p>.9?0:1;if(window.liveSet)liveSet(lensLive,seg(p,.88,1)*.45);
 }
+/* klik på en lupring: flyv ind til ejendommen og videre til kapitlet */
+var veil=document.getElementById('veil');
+function fly(id,bx,by,br){
+  var target=document.getElementById(id);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){target.scrollIntoView();return}
+  flying=true;var vw=innerWidth,vh=innerHeight,s0=Math.max(vw/W,vh/H),x0=camX,y0=camY,s1=camS,s2=Math.max(s1,(Math.min(vw,vh)*1.15)/(2*br)),t0=null;
+  pins.forEach(function(q){q[0].style.opacity=0});
+  function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100),e=ease(k),s=Math.exp(lerp(Math.log(s1),Math.log(s2),e)),x=lerp(x0,bx,e),y=lerp(y0,by,e);
+    cam.style.transform='translate('+(vw/2-x*s)+'px,'+(vh/2-y*s)+'px) scale('+s+')';
+    if(k>.62)veil.style.opacity=Math.min(1,(k-.62)/.38);
+    if(k<1)requestAnimationFrame(st);else{document.documentElement.style.scrollBehavior='auto';target.scrollIntoView();document.documentElement.style.scrollBehavior='';flying=false;frame();setTimeout(function(){veil.style.opacity=0},60)}}
+  requestAnimationFrame(st)}
 var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 
@@ -860,8 +885,18 @@ WALK.forEach(function(w,i){var g=el('g',{});
   life.appendChild(g);w.g=g;
   var L=0;w.seg=[];for(var j=1;j<w.p.length;j++){var d=Math.hypot(w.p[j][0]-w.p[j-1][0],w.p[j][1]-w.p[j-1][1]);w.seg.push(d);L+=d}w.L=L;w.off=(i*97)%L});
 function posOn(w,d){for(var j=0;j<w.seg.length;j++){if(d<=w.seg[j]){var t=d/w.seg[j],a=w.p[j],b=w.p[j+1];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}d-=w.seg[j]}return w.p[w.p.length-1]}
-var CARS=[{a:[287,673],b:[-30,859],sp:44,delay:0,im:'bil1',cyc:13},{a:[287,673],b:[-30,859],sp:52,delay:4.5,im:'bil2',cyc:13},{a:[287,673],b:[-30,859],sp:38,delay:9,im:'bil3',cyc:13},{a:[287,673],b:[-30,859],sp:48,delay:17,im:'bil2',cyc:26}];
-CARS.forEach(function(c){var g=el('g',{opacity:0}),im=el('image',{href:'img/liv/'+c.im+'.webp',x:-31,y:-22,width:62,height:44});g.appendChild(im);life.appendChild(g);c.g=g;c.L=Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1])});
+var CARS=[
+ {a:[287,673],b:[-30,859],sp:40,delay:0,im:'bil1',cyc:14,sc:1},
+ {a:[287,673],b:[-30,859],sp:46,delay:6,im:'bil3',cyc:14,sc:1},
+ {a:[287,673],b:[-30,859],sp:36,delay:10,im:'bil4',cyc:28,sc:1},
+ {a:[790,930],b:[250,905],sp:38,delay:2,im:'bil3',cyc:20,sc:.95},
+ {a:[240,915],b:[800,940],sp:42,delay:12,im:'bil5',cyc:20,sc:.95,flip:1},
+ {a:[1192,428],b:[1236,566],sp:16,delay:4,im:'bil1',cyc:17,sc:.62},
+ {a:[1236,566],b:[1192,428],sp:14,delay:13,im:'bil4',cyc:22,sc:.6,flip:1}];
+CARS.forEach(function(c){var g=el('g',{opacity:0});
+  g.appendChild(el('ellipse',{cx:2,cy:20*c.sc,rx:30*c.sc,ry:6*c.sc,fill:'rgba(0,0,0,.35)'}));
+  var im=el('image',{href:'img/liv/'+c.im+'.webp',x:-34,y:-24,width:68,height:48});im.setAttribute('transform','scale('+(c.flip?-c.sc:c.sc)+','+c.sc+')');g.appendChild(im);
+  life.appendChild(g);c.g=g;c.L=Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1])});
 var BOATS=[{a:[1668,262],b:[1470,292],sp:6,off:0,sc:.8},{a:[1480,298],b:[1668,276],sp:4.5,off:20,sc:.6}];
 BOATS.forEach(function(o){var g=el('g',{opacity:0}),im=el('image',{href:'img/liv/baad.webp',x:-20,y:-11,width:40,height:22});var dir=o.b[0]<o.a[0]?1:-1;im.setAttribute('transform','scale('+(dir*o.sc)+','+o.sc+')');g.appendChild(im);life.insertBefore(g,life.firstChild);o.g=g;o.L=Math.hypot(o.b[0]-o.a[0],o.b[1]-o.a[1])});
 /* træer der svajer meget let */
@@ -952,6 +987,13 @@ var ETW=[[125,84,18,36],[376,84,18,36],[154,143,18,37],[179,143,18,37],[225,143,
 var etBld=document.getElementById('etageBld'),etW=makeWins(etBld,ETW,516,401,2),etCard=etBld.closest('.who-c'),etT=[];
 function etLight(on){etT.forEach(clearTimeout);etT=[];etW.forEach(function(w,i){etT.push(setTimeout(function(){w.el.style.transition='opacity .5s';w.el.style.opacity=on?.8:0},on?((i*53)%9)*70:((i*31)%7)*45))})}
 etCard.addEventListener('mouseenter',function(){etLight(true)});etCard.addEventListener('mouseleave',function(){etLight(false)});
+
+/* lille bykort i hvert kapitel: zoomer fra hele byen ind på ejendommen */
+var locs=[].map.call(document.querySelectorAll('.loc'),function(l){return {el:l,img:l.querySelector('img'),x:+l.dataset.x,y:+l.dataset.y,r:+l.dataset.r,sec:l.closest('section')}});
+function locTick(){var vh=innerHeight;locs.forEach(function(o){var r=o.sec.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var D=o.el.offsetWidth,k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));k=k*k*(3-2*k);
+  var s1=D/941,s2=D/(o.r*1.9),sc=Math.exp(Math.log(s1)+(Math.log(s2)-Math.log(s1))*k),cx=836+(o.x-836)*k,cy=470+(o.y-470)*k;
+  o.img.style.transform='translate('+(D/2-cx*sc)+'px,'+(D/2-cy*sc)+'px) scale('+sc+')'})}
+addEventListener('scroll',function(){requestAnimationFrame(locTick)},{passive:true});addEventListener('resize',locTick);locTick();
 
 /* sidebjælke: markér aktivt kapitel */
 var railA=document.querySelectorAll('#rail a'),railT=[].map.call(railA,function(a){return document.querySelector(a.getAttribute('href'))});
