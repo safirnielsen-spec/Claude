@@ -234,7 +234,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;height:64px;display:flex;align-it
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:30px 16px;text-align:center;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
-.stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(40px,4.4vw,58px);line-height:1;color:var(--olive)}
+.stat b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-variant-numeric:lining-nums tabular-nums;font-size:clamp(40px,4.4vw,58px);line-height:1;color:var(--olive)}
 .stat span{display:block;margin-top:10px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:500}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
@@ -471,11 +471,11 @@ footer nav{position:static;height:auto;background:none;box-shadow:none;backdrop-
 <!-- STATEMENT + NØGLETAL -->
 <section class="statement" aria-label="Vores tilgang" data-i18n-aria="st.aria"><div class="wrap">
   <p data-i18n-html="st.text">Vi tror på rådgivning, der hviler på <em>indsigt, ikke gætværk.</em> Hver beslutning om fast ejendom fortjener et solidt grundlag.</p>
-  <div class="stats">
-    <div class="stat"><b>11+</b><span data-i18n="stats.l1">Års erfaring inden for fast ejendom</span></div>
-    <div class="stat"><b>50+</b><span data-i18n="stats.l2">Transaktioner og due diligence processer</span></div>
-    <div class="stat"><b>14</b><span data-i18n="stats.l3">Dages gennemsnitlig opstartstid</span></div>
-    <div class="stat"><b>100%</b><span data-i18n="stats.l4">Diskretion og fortrolighed altid</span></div>
+  <div class="stats" id="stats">
+    <div class="stat"><b data-to="11" data-sfx="+">11+</b><span data-i18n="stats.l1">Års erfaring inden for fast ejendom</span></div>
+    <div class="stat"><b data-to="50" data-sfx="+">50+</b><span data-i18n="stats.l2">Transaktioner og due diligence processer</span></div>
+    <div class="stat"><b data-to="14" data-sfx="">14</b><span data-i18n="stats.l3">Dages gennemsnitlig opstartstid</span></div>
+    <div class="stat"><b data-to="100" data-sfx="%">100%</b><span data-i18n="stats.l4">Diskretion og fortrolighed altid</span></div>
   </div>
 </div></section>
 
@@ -729,6 +729,14 @@ hs.forEach(function(b){b.addEventListener('click',function(){showTip(+b.dataset.
 var sm=document.getElementById('smoke');
 for(var q=0;q<9;q++){var pf=document.createElement('div');pf.className='puff';var sz=34+Math.random()*18;pf.style.width=pf.style.height=sz+'px';pf.style.left='calc(80.5% - '+sz/2+'px)';pf.style.top=(-sz/2)+'px';pf.style.animationDelay=(q*.68)+'s';sm.appendChild(pf)}
 var barsDone=false;function bars(){if(barsDone)return;barsDone=true;document.querySelectorAll('.track u').forEach(function(u){u.style.width=u.dataset.w+'%'})}
+
+/* nøgletal tæller op */
+var st=document.getElementById('stats'),nums=st.querySelectorAll('b[data-to]'),counted=false;
+function countUp(){if(counted)return;counted=true;nums.forEach(function(b,i){var to=+b.dataset.to,sfx=b.dataset.sfx,dur=1800+i*150,t0=null;
+  if(reduce){b.textContent=to+sfx;return}
+  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e)+sfx;if(k<1)requestAnimationFrame(step)}
+  b.textContent='0'+sfx;requestAnimationFrame(step)})}
+new IntersectionObserver(function(es){if(es[0].isIntersecting)countUp()},{threshold:.4}).observe(st);
 
 /* skumring: vinduer tænder */
 var lc=document.getElementById('lights'),lx=lc.getContext('2d'),L=[],lit=false;
