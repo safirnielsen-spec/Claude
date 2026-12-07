@@ -824,7 +824,7 @@ function frame(){
   var rr=lt<=0?0:lerp(r0,rMax,ease(lt));lens.style.clipPath='circle('+rr+'px at '+cx+'px '+cy+'px)';
   lensRing.style.width=lensRing.style.height=(2*rr)+'px';lensRing.style.left=(cx-rr)+'px';lensRing.style.top=(cy-rr)+'px';lensRing.style.opacity=lt>0&&lt<1?Math.min(1,lt*6,(1-lt)*3):0;
   ks.forEach(function(k,i){var v=ease(seg(p,.86+i*.02,.93+i*.02));k.style.opacity=v;k.style.transform='translateY('+(18*(1-v))+'px)'});
-  lensImg.style.opacity=seg(p,.9,1);skip.style.opacity=p>.9?0:1;if(window.liveSet)liveSet(lensLive,seg(p,.88,1)*.45);
+  lensImg.style.opacity=seg(p,.83,.93);skip.style.opacity=p>.9?0:1;if(window.liveSet)liveSet(lensLive,seg(p,.88,1)*.45);
 }
 /* klik på en lupring: flyv ind til ejendommen og videre til kapitlet */
 var veil=document.getElementById('veil');
