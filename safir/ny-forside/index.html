@@ -885,20 +885,41 @@ WALK.forEach(function(w,i){var g=el('g',{});
   life.appendChild(g);w.g=g;
   var L=0;w.seg=[];for(var j=1;j<w.p.length;j++){var d=Math.hypot(w.p[j][0]-w.p[j-1][0],w.p[j][1]-w.p[j-1][1]);w.seg.push(d);L+=d}w.L=L;w.off=(i*97)%L});
 function posOn(w,d){for(var j=0;j<w.seg.length;j++){if(d<=w.seg[j]){var t=d/w.seg[j],a=w.p[j],b=w.p[j+1];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}d-=w.seg[j]}return w.p[w.p.length-1]}
+/* biler: kun i vognbanen ned mod beskueren, så fronten altid vender den vej, bilen kører */
 var CARS=[
- {a:[790,930],b:[250,905],sp:34,delay:2,im:'bil1',cyc:24,sc:.9},
- {a:[240,915],b:[800,940],sp:38,delay:14,im:'bil3',cyc:24,sc:.9,flip:1}];
+ {a:[302,694],b:[-46,903],sp:30,delay:0,im:'bil1',w:68,h:48,cyc:30},
+ {a:[302,694],b:[-46,903],sp:34,delay:10,im:'bil2',w:47,h:43,cyc:30},
+ {a:[302,694],b:[-46,903],sp:28,delay:20,im:'bil3',w:68,h:48,cyc:30}];
 CARS.forEach(function(c){var g=el('g',{opacity:0});
-  g.appendChild(el('ellipse',{cx:2,cy:20*c.sc,rx:30*c.sc,ry:6*c.sc,fill:'rgba(0,0,0,.22)'}));
-  var im=el('image',{href:'img/liv/'+c.im+'.webp',x:-34,y:-24,width:68,height:48});im.setAttribute('transform','scale('+(c.flip?-c.sc:c.sc)+','+c.sc+')');g.appendChild(im);
+  g.appendChild(el('ellipse',{cx:2,cy:c.h*.36,rx:c.w*.42,ry:c.h*.12,fill:'rgba(0,0,0,.25)'}));
+  g.appendChild(el('image',{href:'img/liv/'+c.im+'.webp',x:-c.w/2,y:-c.h/2,width:c.w,height:c.h}));
   life.appendChild(g);c.g=g;c.L=Math.hypot(c.b[0]-c.a[0],c.b[1]-c.a[1])});
+/* mennesker på altan, i vindue og på tagterrasse */
+function person(c,sk,hair){var g=el('g',{});g.appendChild(el('rect',{x:-3.2,y:-11,width:6.4,height:11,rx:2.4,fill:c}));g.appendChild(el('circle',{cx:0,cy:-13.6,r:2.6,fill:sk}));g.appendChild(el('path',{d:'M-2.7 -14.2a2.7 2.7 0 0 1 5.4 0z',fill:hair}));return g}
+/* altan: kaffe */
+var bal=person('#f0ebe0','#e2b994','#4a3426');bal.setAttribute('transform','translate(505,628)');
+var arm=el('g',{});arm.appendChild(el('line',{x1:2,y1:-8,x2:4.5,y2:-3,stroke:'#e2b994','stroke-width':1.6,'stroke-linecap':'round'}));arm.appendChild(el('rect',{x:3.4,y:-4.4,width:2.6,height:2.6,rx:.5,fill:'#fff'}));bal.appendChild(arm);life.appendChild(bal);
+/* vindue der åbnes */
+var winG=el('g',{});var shade=el('rect',{x:571.5,y:590,width:8.5,height:43,fill:'#2b2219',opacity:0});var pane=el('rect',{x:571,y:589,width:1.6,height:45,fill:'#f6e6c4',opacity:0});
+var peek=person('#8a3b2e','#d9a57f','#2a2018');peek.setAttribute('opacity',0);
+winG.appendChild(shade);winG.appendChild(peek);winG.appendChild(pane);life.appendChild(winG);
+/* tagterrasse: person der går rundt */
+var roof=person('#2f3d4f','#e7c19e','#7a5a3a');roof.setAttribute('transform','scale(.85)');var roofG=el('g',{});roofG.appendChild(el('ellipse',{cx:0,cy:0,rx:4,ry:1.3,fill:'rgba(0,0,0,.25)'}));roofG.appendChild(roof);life.appendChild(roofG);
+var RP=[[1470,632],[1530,624],[1585,616],[1530,624]];
+function peopleTick(sec){
+  var c=(sec%9)/9,lift=c<.25?Math.sin(c/.25*Math.PI):0;arm.setAttribute('transform','translate(0,'+(-3.5*lift)+') rotate('+(-25*lift)+' 2 -8)');
+  var w=(sec%16)/16,op=w<.1?w/.1:w<.7?1:w>.85?0:(0.85-w)/.15;
+  pane.setAttribute('opacity',(op*.95).toFixed(2));pane.setAttribute('x',(580-8.5*op).toFixed(2));shade.setAttribute('opacity',(op*.85).toFixed(2));shade.setAttribute('width',(8.5*op).toFixed(2));shade.setAttribute('x',(580-8.5*op).toFixed(2));
+  var pk=w<.2?0:w<.3?(w-.2)/.1:w<.6?1:w<.7?(0.7-w)/.1:0;peek.setAttribute('opacity',pk.toFixed(2));peek.setAttribute('transform','translate(575.5,'+(626+3*(1-pk))+') scale(.85)');
+  var L=RP.length,t=(sec*.06)%L,i=Math.floor(t),f=t-i,a=RP[i],b=RP[(i+1)%L],x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;
+  var idle=(sec%22)>17;if(idle){x=1585;y=616}roofG.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')')}
 var BOATS=[{a:[1668,262],b:[1470,292],sp:6,off:0,sc:.8},{a:[1480,298],b:[1668,276],sp:4.5,off:20,sc:.6}];
 BOATS.forEach(function(o){var g=el('g',{opacity:0}),im=el('image',{href:'img/liv/baad.webp',x:-20,y:-11,width:40,height:22});var dir=o.b[0]<o.a[0]?1:-1;im.setAttribute('transform','scale('+(dir*o.sc)+','+o.sc+')');g.appendChild(im);life.insertBefore(g,life.firstChild);o.g=g;o.L=Math.hypot(o.b[0]-o.a[0],o.b[1]-o.a[1])});
 /* træer der svajer meget let */
 var TREES=[["t1",0,783,440,941],["t2",787,717,1013,941],["t3",773,490,933,690],["t4",1107,450,1213,597],["t5",1120,703,1213,810],["t6",1573,703,1672,941],["t7",0,477,80,690],["t8",373,303,493,423],["t9",667,277,813,397],["t10",1200,330,1333,477]];
 var trees=document.getElementById('trees');
 if(!reduce)TREES.forEach(function(t,i){var im=new Image();im.src='img/liv/'+t[0]+'.webp';im.alt='';im.decoding='async';im.style.left=t[1]+'px';im.style.top=t[2]+'px';im.style.width=(t[3]-t[1])+'px';im.style.height=(t[4]-t[2])+'px';im.style.animationDuration=(4.2+(i*.73)%2.4)+'s';im.style.animationDelay=(-(i*1.37)%4)+'s';trees.appendChild(im)});
-function lifeTick(t){var sec=t/1000;
+function lifeTick(t){var sec=t/1000;peopleTick(sec);
   WALK.forEach(function(w){var d=(sec*w.sp+w.off)%(2*w.L),fw=d<w.L;var q=posOn(w,fw?d:2*w.L-d);
     var sw=Math.sin(sec*w.sp*.55)*2.6;w.l1.setAttribute('x2',-1.4+sw);w.l2.setAttribute('x2',1.4-sw);
     w.g.setAttribute('transform','translate('+q[0].toFixed(1)+','+q[1].toFixed(1)+')')});
