@@ -320,7 +320,7 @@ body{font-size:15px;overflow-x:clip}
 .rs-pin{position:absolute;z-index:4;transform:translate(-50%,-100%);background:rgba(250,246,236,.96);color:#231e16;padding:8px 14px 8px 10px;border-radius:30px;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);opacity:0;visibility:hidden;white-space:nowrap;border:0;font-family:inherit;pointer-events:none}
 .rs-pin b{width:22px;height:22px;border-radius:50%;background:var(--bottle-green);color:#f5efe4;display:flex;align-items:center;justify-content:center;font-size:11px}
 .rs-pane{position:absolute;inset:0;z-index:5;clip-path:circle(0 at 50% 50%);visibility:hidden;overflow:hidden}
-.rs-pbg{position:absolute;inset:-30px;background:url('media/rod-poster.jpg') 50% 40%/cover;filter:blur(22px) saturate(1.1);transform:scale(1.08)}
+.rs-pbg{position:absolute;inset:-30px;background:radial-gradient(900px 600px at 70% 45%,#2f4a30,#16241a 75%)}
 .rs-pov{position:absolute;inset:0;background:radial-gradient(1000px 700px at 75% 50%,rgba(26,38,22,.45),rgba(20,30,17,.9) 70%)}
 .rs-ringline{position:absolute;z-index:6;border:1.5px solid var(--amber-l);border-radius:50%;pointer-events:none;opacity:0}
 .rs-left{position:absolute;z-index:3;left:max(5vw,20px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
@@ -595,11 +595,6 @@ body{font-size:15px;overflow-x:clip}
         <div class="lt" id="lt0"><div class="eyebrow">Fra rod til ro</div><h2>Bilagene ligger i en bunke, og <em>momsen nærmer sig?</em></h2><p>Det er der rigtig mange, der kender. Giv os bilagene, så tager vi bogføring, løn, moms og årsrapport.</p></div>
         <div class="lt" id="lt2"><div class="eyebrow">Vi tager det hele</div><h2>Bogført, afstemt og <em>klar til tiden</em></h2><p>Hvert bilag bliver bogført og afstemt, og moms og løn er klar til tiden.</p></div>
       </div>
-      <figure class="rs-video" id="rsVideo">
-        <video id="rodVid" muted loop playsinline preload="auto" poster="media/rod-poster.jpg" aria-label="Annonce: Ligner dit regnskab det her? En træt mand sidder under bunker af bilag.">
-          <source src="media/rod.mp4" type="video/mp4">
-        </video>
-      </figure>
       <div class="rs-bons" id="rsBons" aria-hidden="true"></div>
       <div class="rs-ledger" id="rsLedger" aria-hidden="true">
         <div class="lg-head"><b>Hovedbog · denne måned</b><div class="lg-prog"><span id="lgPct">0 %</span><div class="lg-bar"><i id="lgBar"></i></div></div></div>
@@ -628,6 +623,8 @@ body{font-size:15px;overflow-x:clip}
   <h2 class="title">Hvad koster <em>jeres bogholderi?</em></h2>
   <p class="lede">Udfyld de få oplysninger nedenfor og vælg de opgaver, I ønsker hjælp til. Beregningen opdateres løbende og giver et vejledende estimat på tidsforbrug og pris.</p>
   <div class="chips"><span>Svar inden for én hverdag</span><span>Fast pris på moms</span><span>Ingen binding</span></div>
+  <div class="dealbox" role="note"><span class="dealpct">50 %</span><p><b>Som partner kan jeg give 50&nbsp;% på Dinero og Billy.</b> Det svarer til de første 2,97&nbsp;timers arbejde, så du får en god start, inden du ser prisen herunder.</p></div>
+<style>.dealbox{display:flex;align-items:center;gap:18px;max-width:640px;margin:26px auto 0;padding:16px 22px;border-radius:18px;background:#f4ecd8;border:1px solid rgba(180,140,60,.4);text-align:left;box-shadow:0 10px 30px rgba(60,45,15,.08)}.dealpct{flex:none;font-family:'Instrument Serif',Georgia,serif;font-size:42px;line-height:1;color:#b9852a}.dealbox p{margin:0;font-size:15.5px;line-height:1.5;color:#2a241a}.dealbox b{font-weight:600}@media(max-width:560px){.dealbox{flex-direction:column;text-align:center;gap:8px}}</style>
 </div>
 
 <main class="wrap">
@@ -1171,7 +1168,7 @@ return {setX:function(v){camX=v}}})();
 /* ---------- hovedscene ---------- */
 var wrap=document.getElementById('rsWrap'),cam=document.getElementById('cam'),pane=document.getElementById('rsPane'),pov=document.getElementById('rsPov'),shade=document.getElementById('rsShade');
 var title=document.getElementById('rsTitle'),pin=document.getElementById('rsPin'),rl=document.getElementById('rl'),rr=document.getElementById('rr'),hint=document.getElementById('rsHint'),skip=document.getElementById('rsSkip'),stamp=document.getElementById('rsStamp');
-var lt0=document.getElementById('lt0'),lt2=document.getElementById('lt2'),vid=document.getElementById('rsVideo'),vEl=document.getElementById('rodVid');
+var lt0=document.getElementById('lt0'),lt2=document.getElementById('lt2');
 var ledger=document.getElementById('rsLedger'),kpis=document.getElementById('rsKpis'),fin=document.getElementById('rsFinal');
 var ring=document.createElement('div');ring.className='rs-ringline';stage.appendChild(ring);
 /* erhverv i vinduerne: lys og skilte */
@@ -1192,15 +1189,15 @@ var BIZ=[
  {t:'Ejerforening',a:[1107,386],w:[[1097,391,21,29],[1120,346,14,16]],s:.54,d:.04},
  {t:'IT-konsulent',a:[1392,664],w:[[1342,667,100,93]],s:.595,d:.05},
  {t:'Reklamebureau',a:[1392,757],w:[[1342,760,100,95]],s:.615,d:.05},
- {t:'Fysioterapeut',a:[1505,687],w:[[1477,690,55,73],[1480,762,53,75]],s:.635,d:.045}];
+ {t:'Fysioterapeut',a:[1505,687],w:[],s:.635,d:.045}];
 var bizSvg=document.getElementById('bizSvg'),bizLayer=document.getElementById('bizLayer');
 var NSV='http://www.w3.org/2000/svg',DK={};
 function dkw(w,isBiz){var k=w.join(',');var o=DK[k];if(!o){var n=Object.keys(DK).length;o=DK[k]={v:0,biz:false,ph:(n*2.399)%6.283,sp:.7+((n*13)%9)/9*1.1}}if(isBiz)o.biz=true;return o}
-var DKM={"45,470,49,100":[40,465,59,110,0],"170,470,33,83":[165,465,43,93,110],"218,460,28,80":[213,455,38,90,203],"48,603,52,87":[43,598,62,97,293],"360,735,33,68":[355,730,43,78,390],"429,579,27,44":[424,574,37,54,468],"359,575,29,45":[354,570,39,55,522],"492,745,37,75":[487,740,47,85,577],"569,587,22,46":[564,582,32,56,662],"430,740,35,80":[425,735,45,90,718],"497,661,27,40":[492,656,37,50,808],"617,757,27,70":[612,752,37,80,858],"431,656,26,44":[426,651,36,54,938],"360,651,29,49":[355,646,39,59,992],"496,583,27,45":[491,578,37,55,1051],"618,668,22,50":[613,663,32,60,1106],"569,664,22,50":[564,659,32,60,1166],"926,390,20,30":[921,385,30,40,1226],"979,391,19,29":[974,386,29,39,1266],"1009,391,20,29":[1004,386,30,39,1305],"1060,391,20,29":[1055,386,30,39,1344],"1097,391,21,29":[1092,386,31,39,1383],"1120,346,14,16":[1115,341,24,26,1422],"1342,667,100,93":[1337,662,110,103,1448],"1342,760,100,95":[1337,755,110,105,1551],"1477,690,55,73":[1472,685,65,83,1656],"1480,762,53,75":[1475,757,63,85,1739],"313,569,15,46":[308,564,25,56,1824],"618,591,22,47":[613,586,32,57,1880],"313,644,16,47":[308,639,26,57,1937],"314,728,19,68":[309,723,29,78,1994],"569,753,26,74":[564,748,36,84,2072],"260,447,27,83":[255,442,37,93,2156],"300,438,23,68":[295,433,33,78,2249],"913,346,12,16":[908,341,22,26,2327],"1079,346,14,16":[1074,341,24,26,2353],"928,445,16,33":[923,440,26,43,2379],"1060,445,19,35":[1055,440,29,45,2422],"1099,445,19,35":[1094,440,29,45,2467],"1200,625,43,72":[1195,620,53,82,2512],"1267,645,50,75":[1262,640,60,85,2594],"1200,702,43,97":[1195,697,53,107,2679],"1267,722,50,110":[1262,717,60,120,2786],"1565,680,25,65":[1560,675,35,75,2906],"1565,760,25,60":[1560,755,35,70,2981],"1620,671,20,59":[1615,666,30,69,3051],"370,498,25,37":[365,493,35,47,3120],"443,502,17,28":[438,497,27,38,3167],"497,508,25,37":[492,503,35,47,3205],"590,508,25,40":[585,503,35,50,3252],"685,500,20,42":[680,495,30,52,3302],"725,492,15,38":[720,487,25,48,3354],"315,492,15,30":[310,487,25,40,3402],"685,585,15,45":[680,580,25,55,3442],"738,565,12,40":[733,560,22,50,3497],"685,670,15,45":[680,665,25,55,3547]},dkc=document.getElementById('dkc').getContext('2d'),dkImg=new Image();dkImg.onload=function(){lastP=-1;req()};dkImg.src='img/dk.webp?v=4';
+var DKM={"45,470,49,100":[40,465,59,110,0],"170,470,33,83":[165,465,43,93,110],"218,460,28,80":[213,455,38,90,203],"48,603,52,87":[43,598,62,97,293],"360,735,33,68":[355,730,43,78,390],"429,579,27,44":[424,574,37,54,468],"359,575,29,45":[354,570,39,55,522],"492,745,37,75":[487,740,47,85,577],"569,587,22,46":[564,582,32,56,662],"430,740,35,80":[425,735,45,90,718],"497,661,27,40":[492,656,37,50,808],"617,757,27,70":[612,752,37,80,858],"431,656,26,44":[426,651,36,54,938],"360,651,29,49":[355,646,39,59,992],"496,583,27,45":[491,578,37,55,1051],"618,668,22,50":[613,663,32,60,1106],"569,664,22,50":[564,659,32,60,1166],"926,390,20,30":[921,385,30,40,1226],"979,391,19,29":[974,386,29,39,1266],"1009,391,20,29":[1004,386,30,39,1305],"1060,391,20,29":[1055,386,30,39,1344],"1097,391,21,29":[1092,386,31,39,1383],"1120,346,14,16":[1115,341,24,26,1422],"1342,667,100,93":[1337,662,110,103,1448],"1342,760,100,95":[1337,755,110,105,1551],"1477,690,55,73":[1472,685,65,83,1656],"1480,762,53,75":[1475,757,63,85,1739],"313,569,15,46":[308,564,25,56,1824],"618,591,22,47":[613,586,32,57,1880],"313,644,16,47":[308,639,26,57,1937],"314,728,19,68":[309,723,29,78,1994],"569,753,26,74":[564,748,36,84,2072],"260,447,27,83":[255,442,37,93,2156],"300,438,23,68":[295,433,33,78,2249],"913,346,12,16":[908,341,22,26,2327],"1079,346,14,16":[1074,341,24,26,2353],"928,445,16,33":[923,440,26,43,2379],"1060,445,19,35":[1055,440,29,45,2422],"1099,445,19,35":[1094,440,29,45,2467],"1200,625,43,72":[1195,620,53,82,2512],"1267,645,50,75":[1262,640,60,85,2594],"1200,702,43,97":[1195,697,53,107,2679],"1267,722,50,110":[1262,717,60,120,2786],"1565,680,25,65":[1560,675,35,75,2906],"1565,760,25,60":[1560,755,35,70,2981],"1620,671,20,59":[1615,666,30,69,3051],"370,498,25,37":[365,493,35,47,3120],"443,502,17,28":[438,497,27,38,3167],"497,508,25,37":[492,503,35,47,3205],"590,508,25,40":[585,503,35,50,3252],"685,500,20,42":[680,495,30,52,3302],"725,492,15,38":[720,487,25,48,3354],"315,492,15,30":[310,487,25,40,3402],"685,585,15,45":[680,580,25,55,3442],"738,565,12,40":[733,560,22,50,3497],"685,670,15,45":[680,665,25,55,3547]},dkc=document.getElementById('dkc').getContext('2d'),dkImg=new Image();dkImg.onload=function(){lastP=-1;req()};dkImg.src='img/dk.webp?v=6';
 var OTHERW=[[313,569,15,46],[359,575,29,45],[429,579,27,44],[496,583,27,45],[569,587,22,46],[618,591,22,47],[313,644,16,47],[360,651,29,49],[431,656,26,44],[497,661,27,40],[569,664,22,50],[618,668,22,50],[314,728,19,68],[360,735,33,68],[430,740,35,80],[492,745,37,75],[569,753,26,74],[617,757,27,70],
  [45,470,49,100],[48,603,52,87],[170,470,33,83],[218,460,28,80],[260,447,27,83],[300,438,23,68],
  [926,390,20,30],[979,391,19,29],[1009,391,20,29],[1060,391,20,29],[1097,391,21,29],[913,346,12,16],[1079,346,14,16],[1120,346,14,16],[928,445,16,33],[1060,445,19,35],[1099,445,19,35],
- [1200,625,43,72],[1267,645,50,75],[1342,667,100,93],[1342,760,100,95],[1200,702,43,97],[1267,722,50,110],[1477,690,55,73],[1480,762,53,75],[1565,680,25,65],[1565,760,25,60],[1620,671,20,59],[370,498,25,37],[443,502,17,28],[497,508,25,37],[590,508,25,40],[685,500,20,42],[725,492,15,38],[315,492,15,30],[685,585,15,45],[738,565,12,40],[685,670,15,45],[840,391,19,29],[878,391,28,29],[1138,391,19,29],[840,445,18,33],[893,445,18,33],[1138,445,18,33],[865,342,14,20],[963,346,12,16]];
+ [1342,667,100,93],[1342,760,100,95],[1342,826,100,80],[370,498,25,37],[443,502,17,28],[497,508,25,37],[590,508,25,40],[685,500,20,42],[725,492,15,38],[315,492,15,30],[685,585,15,45],[738,565,12,40],[685,670,15,45],[840,391,19,29],[878,391,28,29],[1138,391,19,29],[840,445,18,33],[893,445,18,33],[1138,445,18,33],[865,342,14,20],[963,346,12,16]];
 BIZ.forEach(function(b){b.w.forEach(function(w){dkw(w,true)})});OTHERW.forEach(function(w){dkw(w,false)});
 BIZ.forEach(function(b,i){b.rects=[];b.w.map(function(w){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','bw');r.setAttribute('x',w[0]);r.setAttribute('y',w[1]);r.setAttribute('width',w[2]);r.setAttribute('height',w[3]);r.setAttribute('rx',2);bizSvg.appendChild(r);return r});
   var d=document.createElement('div');d.className='biz';d.textContent=b.t;bizLayer.appendChild(d);b.el=d});
@@ -1224,8 +1221,6 @@ function post(p){
   bons.forEach(function(d,i){var s0=.22+i*.032,k=ease(seg(p,s0,s0+.13)),x=lerp(d.sx+mx*d.par,d.tx,k),y=lerp(d.sy+my*d.par,d.ty,k),sc=lerp(1,d.ts,k),rot=lerp(d.rot,0,k);
     var op=(1-seg(p,s0+.1,s0+.145))*(1-seg(p,.84,.86))*seg(p,.04,.1);d.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';d.el.style.opacity=Math.max(0,op).toFixed(2);d.el.style.visibility=op<.01?'hidden':'visible'});
   var o0=seg(p,.0,.05)*(1-seg(p,.24,.3));lt0.style.opacity=o0;lt0.style.visibility=o0<.01?'hidden':'visible';lt0.style.transform=(m?'':'translateY(-50%) ')+'translateY('+(-24*(1-o0))+'px)';
-  var vo=seg(p,.0,.05)*(1-seg(p,.24,.32));vid.style.opacity=vo;vid.style.visibility=vo<.01?'hidden':'visible';vid.style.transform=(m?'translateX(-50%) ':'translateY(-50%) ')+'scale('+(.96+.04*vo)+')';
-  var want=vo>.05&&!reduce;if(want&&!playing){playing=true;var pr=vEl.play();if(pr&&pr.catch)pr.catch(function(){playing=false})}else if(!want&&playing){playing=false;vEl.pause()}
   var b2=seg(p,.34,.4)*(1-seg(p,.8,.84));lt2.style.opacity=b2;lt2.style.visibility=b2<.01?'hidden':'visible';lt2.style.transform=(m?'':'translateY(-50%) ')+'translateY('+(18*(1-seg(p,.34,.4)))+'px)';
   var lv=seg(p,.32,.38),lo=lv*(1-seg(p,.8,.84));ledger.style.opacity=lo;ledger.style.visibility=lo<.01?'hidden':'visible';ledger.style.transform=(m?'':'translateY(-50%) ')+'scale('+(.96+.04*lv)+')';
   var filled=0;rowEls.forEach(function(r,i){var st=.36+i*.05,k=seg(p,st,st+.05),dn=seg(p,st+.04,st+.09);
@@ -1270,7 +1265,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geo
 var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){geo=null;lastP=-1;req()});
 var fabEl=document.getElementById('fab');if(fabEl&&window.IntersectionObserver)new IntersectionObserver(function(es){fabEl.classList.toggle('hide2',es[0].isIntersecting)},{threshold:.08}).observe(wrap);
-if(reduce){wrap.style.height='auto';stage.style.position='relative';stage.style.minHeight='100vh';vEl.pause();render(1)}else{render(0);req()}
+if(reduce){wrap.style.height='auto';stage.style.position='relative';stage.style.minHeight='100vh';render(1)}else{render(0);req()}
 
 /* ---------- afsnit: kom ind ved scroll ---------- */
 var io=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count!==undefined||e.target.classList.contains('offer'))countOffer(e.target);o.unobserve(e.target)}})},{threshold:.18});
