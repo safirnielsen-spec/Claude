@@ -312,10 +312,10 @@ body{font-size:15px;overflow-x:clip}
 .rs-btn:hover{transform:translateY(-2px)}
 .rs-btn.a{background:var(--amber);color:#1c160f}.rs-btn.g{border-color:rgba(248,241,226,.6);color:#f8f1e2}
 .biz-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
-.biz{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border-radius:30px;background:rgba(251,248,241,.98);color:#231e16;font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.32);opacity:0;visibility:hidden}
-.biz::before{content:'';width:8px;height:8px;border-radius:50%;background:#e9a43c;box-shadow:0 0 0 4px rgba(233,164,60,.3)}
-.biz::after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:rgba(251,248,241,.97);transform:rotate(45deg);border-radius:2px;z-index:-1}
-.biz.big{font-size:16px;padding:10px 20px 10px 14px}
+.biz{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:30px;background:rgba(251,248,241,.9);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#231e16;font-size:11.5px;font-weight:600;letter-spacing:.1px;white-space:nowrap;box-shadow:0 5px 16px rgba(0,0,0,.22);opacity:0;visibility:hidden}
+.biz::before{content:'';width:6px;height:6px;border-radius:50%;background:#e9a43c;box-shadow:0 0 0 3px rgba(233,164,60,.28)}
+.biz::after{content:'';position:absolute;left:50%;bottom:-3px;width:7px;height:7px;margin-left:-3.5px;background:rgba(251,248,241,.9);transform:rotate(45deg);border-radius:2px;z-index:-1}
+.biz.big{font-size:12.5px}
 .rs-pin{position:absolute;z-index:4;transform:translate(-50%,-100%);background:rgba(250,246,236,.96);color:#231e16;padding:8px 14px 8px 10px;border-radius:30px;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.18);opacity:0;visibility:hidden;white-space:nowrap;border:0;font-family:inherit;pointer-events:none}
 .rs-pin b{width:22px;height:22px;border-radius:50%;background:var(--bottle-green);color:#f5efe4;display:flex;align-items:center;justify-content:center;font-size:11px}
 .rs-pane{position:absolute;inset:0;z-index:5;clip-path:circle(0 at 50% 50%);visibility:hidden;overflow:hidden}
@@ -378,7 +378,7 @@ body{font-size:15px;overflow-x:clip}
 @media(max-width:860px){
   .rs-hint{display:none}
   .rs-title h1{font-size:clamp(30px,8.6vw,40px)}.rs-title p{font-size:15px}
-  .biz{font-size:11px;padding:5px 11px 5px 8px}.biz.big{font-size:13px}
+  .biz{font-size:10.5px;padding:4px 9px 4px 7px}.biz.big{font-size:11.5px}
   .rs-left{top:max(78px,11vh);transform:none;width:auto;right:20px;height:36vh}
   .lt{top:0;transform:none}
   .lt h2{font-size:clamp(22px,6.4vw,30px)}.lt p{display:none}.lt .rs-btns{margin-top:16px}.lg-row{height:30px}
@@ -1173,28 +1173,27 @@ var lt0=document.getElementById('lt0'),lt2=document.getElementById('lt2'),vid=do
 var ledger=document.getElementById('rsLedger'),kpis=document.getElementById('rsKpis'),fin=document.getElementById('rsFinal');
 var ring=document.createElement('div');ring.className='rs-ringline';stage.appendChild(ring);
 /* erhverv i vinduerne: lys og skilte */
-var GRP={fab:[.14,.23],white:[.27,.46],brick:[.49,.56],mod:[.58,.65]};
 var BIZ=[
- {g:'fab',t:'Værksted',big:1,a:[135,455],w:[[45,470,49,100],[170,470,33,83],[218,460,28,80],[48,603,52,87]],s:.16},
- {g:'white',t:'Café',a:[376,730],w:[[360,735,33,68]],s:.28},
- {g:'white',t:'Blomsterbutik',a:[447,735],w:[[430,740,35,80]],s:.30},
- {g:'white',t:'Frisør',a:[510,740],w:[[492,745,37,75]],s:.32},
- {g:'white',t:'Bageri',a:[630,752],w:[[617,757,27,70]],s:.34},
- {g:'white',t:'Rådgivning',a:[442,576],w:[[429,579,27,44],[359,575,29,45]],s:.36},
- {g:'white',t:'Eksportfirma',a:[509,580],w:[[496,583,27,45]],s:.38},
- {g:'white',t:'Tømrer',a:[580,584],w:[[569,587,22,46]],s:.40},
- {g:'white',t:'Webbureau',a:[444,652],w:[[431,656,26,44],[360,651,29,49]],s:.41},
- {g:'white',t:'Arkitekt',a:[510,657],w:[[497,661,27,40]],s:.425},
- {g:'white',t:'Fotograf',a:[629,664],w:[[618,668,22,50],[569,664,22,50]],s:.44},
- {g:'brick',t:'Holdingselskab',a:[962,386],w:[[926,390,20,30],[979,391,19,29]],s:.50},
- {g:'brick',t:'Ejendomsselskab',a:[1030,386],w:[[1009,391,20,29],[1060,391,20,29]],s:.52},
- {g:'brick',t:'Ejerforening',a:[1107,386],w:[[1097,391,21,29],[1120,346,14,16]],s:.54},
- {g:'mod',t:'IT-konsulent',a:[1392,664],w:[[1342,667,100,93]],s:.595},
- {g:'mod',t:'Reklamebureau',a:[1392,757],w:[[1342,760,100,95]],s:.615},
- {g:'mod',t:'Fysioterapeut',a:[1505,687],w:[[1477,690,55,73],[1480,762,53,75]],s:.635}];
+ {t:'Værksted',a:[135,455],w:[[45,470,49,100],[170,470,33,83],[218,460,28,80],[48,603,52,87]],s:.15,d:.075},
+ {t:'Café',a:[376,730],w:[[360,735,33,68]],s:.275,d:.05},
+ {t:'Rådgivning',a:[442,576],w:[[429,579,27,44],[359,575,29,45]],s:.2915,d:.05},
+ {t:'Frisør',a:[510,740],w:[[492,745,37,75]],s:.308,d:.05},
+ {t:'Tømrer',a:[580,584],w:[[569,587,22,46]],s:.3245,d:.05},
+ {t:'Blomsterbutik',a:[447,735],w:[[430,740,35,80]],s:.341,d:.05},
+ {t:'Arkitekt',a:[510,657],w:[[497,661,27,40]],s:.3575,d:.05},
+ {t:'Bageri',a:[630,752],w:[[617,757,27,70]],s:.374,d:.05},
+ {t:'Webbureau',a:[444,652],w:[[431,656,26,44],[360,651,29,49]],s:.3905,d:.05},
+ {t:'Eksportfirma',a:[509,580],w:[[496,583,27,45]],s:.407,d:.05},
+ {t:'Fotograf',a:[629,664],w:[[618,668,22,50],[569,664,22,50]],s:.4235,d:.05},
+ {t:'Holdingselskab',a:[962,386],w:[[926,390,20,30],[979,391,19,29]],s:.50,d:.05},
+ {t:'Ejendomsselskab',a:[1030,386],w:[[1009,391,20,29],[1060,391,20,29]],s:.52,d:.05},
+ {t:'Ejerforening',a:[1107,386],w:[[1097,391,21,29],[1120,346,14,16]],s:.54,d:.04},
+ {t:'IT-konsulent',a:[1392,664],w:[[1342,667,100,93]],s:.595,d:.05},
+ {t:'Reklamebureau',a:[1392,757],w:[[1342,760,100,95]],s:.615,d:.05},
+ {t:'Fysioterapeut',a:[1505,687],w:[[1477,690,55,73],[1480,762,53,75]],s:.635,d:.045}];
 var bizSvg=document.getElementById('bizSvg'),bizLayer=document.getElementById('bizLayer');
 BIZ.forEach(function(b,i){b.rects=b.w.map(function(w){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','bw');r.setAttribute('x',w[0]);r.setAttribute('y',w[1]);r.setAttribute('width',w[2]);r.setAttribute('height',w[3]);r.setAttribute('rx',2);bizSvg.appendChild(r);return r});
-  var d=document.createElement('div');d.className='biz'+(b.big?' big':'');d.textContent=b.t;bizLayer.appendChild(d);b.el=d});
+  var d=document.createElement('div');d.className='biz';d.textContent=b.t;bizLayer.appendChild(d);b.el=d});
 var ROWS=[['REMA 1000 · Dagligvarer','73,80'],['EL:CON · Faktura','3.687,50'],['Q8 · Diesel','604,61'],['Bauhaus · Materialer','148,85'],['Telia · Abonnement','1.246,25'],['føtex · Kaffe og frugt','122,85'],['Dansk Håndværk · Faktura','4.387,50']];
 var lrW=document.getElementById('lgRows'),lh='';ROWS.forEach(function(r){lh+='<li class="lg-row"><span>'+r[0]+'</span><b>'+r[1]+'</b><u>Bogført</u></li>'});lrW.innerHTML=lh;
 var rowEls=[].slice.call(lrW.children),counted=[].slice.call(kpis.querySelectorAll('.kpi-n'));
@@ -1240,9 +1239,9 @@ function render(p){
   var tx=Math.min(0,Math.max(vw-1672*s,vw/2-x*s)),ty=Math.min(0,Math.max(vh-941*s,vh/2-y*s));
   cam.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';cityCam.setX((vw/2-tx)/s);
   var tf=1-seg(p,.03,.09);title.style.opacity=tf;title.style.visibility=tf<.02?'hidden':'visible';title.style.transform='translateY('+(40*(1-tf))+'px)';stage.style.setProperty('--rsfade',1-seg(p,.03,.09));hint.style.opacity=1-seg(p,0,.04);
-  BIZ.forEach(function(b){var g=GRP[b.g],v=seg(p,b.s,b.s+.02)*(1-seg(p,g[1],g[1]+.02));
+  BIZ.forEach(function(b){var v=seg(p,b.s,b.s+.014)*(1-seg(p,b.s+b.d-.014,b.s+b.d));
     b.el.style.left=(tx+b.a[0]*s)+'px';b.el.style.top=(ty+b.a[1]*s-8)+'px';b.el.style.opacity=v.toFixed(2);b.el.style.visibility=v<.02?'hidden':'visible';
-    var o=(v*.6).toFixed(3);b.rects.forEach(function(r){r.setAttribute('opacity',o)})});
+    var o=(v*.5).toFixed(3);b.rects.forEach(function(r){r.setAttribute('opacity',o)})});
   var rv=seg(p,.585,.625)*(1-seg(p,.66,.7));rl.style.opacity=rv;rr.classList.toggle('on',rv>.5);
   pin.style.left=(tx+RX*s)+'px';pin.style.top=(ty+(RY-RR)*s-10)+'px';pin.style.opacity=rv;pin.style.visibility=rv<.02?'hidden':'visible';
   var lt=seg(p,.65,.7),cx=tx+RX*s,cy=ty+RY*s,r0=RR*s,rMax=Math.hypot(Math.max(cx,vw-cx),Math.max(cy,vh-cy)),rad=lt<=0?0:lerp(r0,rMax,ease(lt));
