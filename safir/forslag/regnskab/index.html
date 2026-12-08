@@ -301,6 +301,7 @@ body{font-size:15px;overflow-x:clip}
 .ring.on{animation:rpulse 2.6s ease-out infinite}
 @keyframes rpulse{0%{opacity:.85;stroke-width:3}100%{opacity:0;stroke-width:1;transform:scale(1.18)}}
 .bw{fill:#ffc063;stroke:#fff3d0;stroke-width:1.6;opacity:0}
+.dk{fill:#231a12;opacity:.58}
 .rs-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,16,12,0) 35%,rgba(20,16,12,.72) 100%),linear-gradient(90deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,0) 60%);opacity:var(--rsfade,1)}
 .rs-title{z-index:3;position:absolute;left:0;right:0;bottom:13vh;padding:0 max(5vw,20px);max-width:1000px}
 .rs-title .eyebrow{color:var(--amber-l);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.65)}
@@ -570,9 +571,9 @@ body{font-size:15px;overflow-x:clip}
       </svg>
       <canvas id="water" width="1672" height="941" aria-hidden="true"></canvas>
       <svg viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none"><g id="life"></g></svg>
+      <svg id="bizSvg" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none"></svg>
       <div class="trees" id="trees" aria-hidden="true"></div>
       <canvas id="smoke2" width="1672" height="941" aria-hidden="true"></canvas>
-      <svg id="bizSvg" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none"></svg>
       <svg viewBox="0 0 1672 941" aria-hidden="true">
         <circle class="lring" id="rl" cx="1440" cy="735" r="200"/>
         <circle class="ring" id="rr" cx="1440" cy="735" r="200"/>
@@ -1192,6 +1193,13 @@ var BIZ=[
  {t:'Reklamebureau',a:[1392,757],w:[[1342,760,100,95]],s:.615,d:.05},
  {t:'Fysioterapeut',a:[1505,687],w:[[1477,690,55,73],[1480,762,53,75]],s:.635,d:.045}];
 var bizSvg=document.getElementById('bizSvg'),bizLayer=document.getElementById('bizLayer');
+var NSV='http://www.w3.org/2000/svg',DK={};
+function dkw(w,isBiz){var k=w.join(',');var o=DK[k];if(!o){var r=document.createElementNS(NSV,'rect');r.setAttribute('class','dk');r.setAttribute('x',w[0]-.5);r.setAttribute('y',w[1]-.5);r.setAttribute('width',w[2]+1);r.setAttribute('height',w[3]+1);r.setAttribute('rx',2);bizSvg.appendChild(r);var n=Object.keys(DK).length;o=DK[k]={el:r,v:0,biz:false,ph:(n*2.399)%6.283,sp:.7+((n*13)%9)/9*1.1}}if(isBiz)o.biz=true;return o}
+var OTHERW=[[313,569,15,46],[359,575,29,45],[429,579,27,44],[496,583,27,45],[569,587,22,46],[618,591,22,47],[313,644,16,47],[360,651,29,49],[431,656,26,44],[497,661,27,40],[569,664,22,50],[618,668,22,50],[314,728,19,68],[360,735,33,68],[430,740,35,80],[492,745,37,75],[569,753,26,74],[617,757,27,70],
+ [45,470,49,100],[48,603,52,87],[170,470,33,83],[218,460,28,80],[260,447,27,83],[300,438,23,68],
+ [926,390,20,30],[979,391,19,29],[1009,391,20,29],[1060,391,20,29],[1097,391,21,29],[913,346,12,16],[1079,346,14,16],[1120,346,14,16],[928,445,16,33],[1060,445,19,35],[1099,445,19,35],
+ [1200,625,43,72],[1267,645,50,75],[1342,667,100,93],[1342,760,100,95],[1200,702,43,97],[1267,722,50,110],[1477,690,55,73],[1480,762,53,75],[1565,680,25,65],[1565,760,25,60],[1620,671,20,59]];
+BIZ.forEach(function(b){b.w.forEach(function(w){dkw(w,true)})});OTHERW.forEach(function(w){dkw(w,false)});
 BIZ.forEach(function(b,i){b.rects=b.w.map(function(w){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','bw');r.setAttribute('x',w[0]);r.setAttribute('y',w[1]);r.setAttribute('width',w[2]);r.setAttribute('height',w[3]);r.setAttribute('rx',2);bizSvg.appendChild(r);return r});
   var d=document.createElement('div');d.className='biz';d.textContent=b.t;bizLayer.appendChild(d);b.el=d});
 var ROWS=[['REMA 1000 · Dagligvarer','73,80'],['EL:CON · Faktura','3.687,50'],['Q8 · Diesel','604,61'],['Bauhaus · Materialer','148,85'],['Telia · Abonnement','1.246,25'],['føtex · Kaffe og frugt','122,85'],['Dansk Håndværk · Faktura','4.387,50']];
@@ -1242,6 +1250,10 @@ function render(p){
   BIZ.forEach(function(b){var v=seg(p,b.s,b.s+.014)*(1-seg(p,b.s+b.d-.014,b.s+b.d));
     b.el.style.left=(tx+b.a[0]*s)+'px';b.el.style.top=(ty+b.a[1]*s-8)+'px';b.el.style.opacity=v.toFixed(2);b.el.style.visibility=v<.02?'hidden':'visible';
     var o=(v*.5).toFixed(3);b.rects.forEach(function(r){r.setAttribute('opacity',o)})});
+  var dkeys=Object.keys(DK);dkeys.forEach(function(k){DK[k].v=0});
+  BIZ.forEach(function(b){var v=seg(p,b.s,b.s+.014)*(1-seg(p,b.s+b.d-.014,b.s+b.d));b.w.forEach(function(w){var o=DK[w.join(',')];if(v>o.v)o.v=v})});
+  dkeys.forEach(function(k){var o=DK[k],lit;if(o.biz)lit=o.v;else{var x=.5+.5*Math.sin(p*40*o.sp+o.ph);lit=Math.min(1,Math.max(0,(x-.58)/.2))*.85}
+    o.el.style.opacity=(.6*(1-lit)).toFixed(3)});
   var rv=seg(p,.585,.625)*(1-seg(p,.66,.7));rl.style.opacity=rv;rr.classList.toggle('on',rv>.5);
   pin.style.left=(tx+RX*s)+'px';pin.style.top=(ty+(RY-RR)*s-10)+'px';pin.style.opacity=rv;pin.style.visibility=rv<.02?'hidden':'visible';
   var lt=seg(p,.65,.7),cx=tx+RX*s,cy=ty+RY*s,r0=RR*s,rMax=Math.hypot(Math.max(cx,vw-cx),Math.max(cy,vh-cy)),rad=lt<=0?0:lerp(r0,rMax,ease(lt));
