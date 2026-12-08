@@ -309,6 +309,10 @@ body{font-size:15px;overflow-x:clip}
 .rs-stage.light .lt h2,.rs-stage.light .lt p{color:#231e16}
 .rs-video{position:absolute;z-index:2;right:max(6vw,24px);top:calc(50% + 32px);margin:0;height:min(76vh,700px);aspect-ratio:672/864;max-width:46vw;transform:translateY(-50%);border-radius:22px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.5);background:#26331f}
 .rs-video video{display:block;width:100%;height:100%;object-fit:cover}
+.rs-bons{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bon{position:absolute;left:0;top:0;will-change:transform,opacity}
+.bon img{display:block;height:100%;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.38));animation:bonbob 5.5s ease-in-out infinite alternate}
+@keyframes bonbob{from{transform:translateY(-5px) rotate(-1.6deg)}to{transform:translateY(6px) rotate(1.8deg)}}
 .rs-ledger{position:absolute;z-index:3;right:max(5vw,20px);top:50%;width:min(520px,44vw);transform:translateY(-50%) scale(.96);opacity:0;background:#fbf8f1;color:#231e16;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
 .lg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--bottle-green-d);color:#f5efe4}
 .lg-head b{font-size:13px;font-weight:600;letter-spacing:.2px}
@@ -397,6 +401,46 @@ body{font-size:15px;overflow-x:clip}
 .sum-head::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
 .sum-head.flash::after{animation:shine 1s ease 1}
 @media (prefers-reduced-motion:reduce){.docstack i,#sumRows>*,.task.on{animation:none!important}}
+
+/* hvem vi hjælper: gaden */
+.shops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.shop{margin:0;position:relative}
+.shop-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#26331f;box-shadow:0 18px 44px rgba(35,30,22,.16);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.shop-img img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 50%;will-change:transform;transition:filter .4s}
+.shop:hover .shop-img{transform:translateY(-8px);box-shadow:0 30px 60px rgba(35,30,22,.24)}
+.shop-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,26,17,.55));pointer-events:none}
+.tick{position:absolute;left:12px;bottom:12px;z-index:2;padding:7px 13px;border-radius:30px;background:rgba(251,248,241,.96);color:var(--bottle-green-d);font-size:12px;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(10px) scale(.92);animation:tickc 12s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tickc{0%{opacity:0;transform:translateY(10px) scale(.92)}3%{opacity:1;transform:translateY(0) scale(1.04)}5%,20%{opacity:1;transform:translateY(0) scale(1)}24%,100%{opacity:0;transform:translateY(-6px) scale(.96)}}
+.shop figcaption{padding:14px 4px 0}
+.shop figcaption b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.shop figcaption span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.js .shop{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .shop.in{opacity:1;transform:none}
+.js .shop:nth-child(2){transition-delay:.1s}.js .shop:nth-child(3){transition-delay:.2s}.js .shop:nth-child(4){transition-delay:.3s}
+@media(max-width:1000px){.shops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.shops{gap:12px}.shop figcaption b{font-size:16px}.shop figcaption span{font-size:12.5px}.tick{font-size:11px;left:8px;bottom:8px;padding:6px 10px}}
+/* mere tid: to portrætter */
+.duo{padding-top:90px}
+.duo-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,6vw,90px);align-items:center}
+.duo-txt ul{list-style:none;margin-top:20px}
+.duo-txt li{position:relative;padding:8px 0 8px 26px;font-size:14.5px;border-bottom:1px solid var(--border)}
+.duo-txt li::before{content:'✓';position:absolute;left:0;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bottle-green);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.duo-txt .rs-btns{margin-top:26px}
+.duo-ph{position:relative;height:min(560px,70vw)}
+.dp{position:absolute;margin:0;overflow:hidden;border-radius:22px;box-shadow:0 28px 70px rgba(35,30,22,.28);will-change:transform}
+.dp img{display:block;width:100%;height:100%;object-fit:cover}
+.dp1{left:0;top:0;width:55%;aspect-ratio:560/753;transform:rotate(-2.4deg)}
+.dp2{right:0;bottom:0;width:55%;aspect-ratio:560/755;transform:rotate(2.2deg)}
+.fl{position:absolute;z-index:3;height:auto;filter:drop-shadow(0 12px 16px rgba(35,30,22,.3));animation:flb 6s ease-in-out infinite alternate}
+.f1{right:6%;top:2%;animation-delay:-1s}.f2{left:38%;top:66%;animation-delay:-2.6s}.f3{left:2%;bottom:2%;animation-delay:-4s}
+@keyframes flb{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(6deg)}}
+.chip{position:absolute;z-index:4;padding:8px 14px;border-radius:30px;background:rgba(251,248,241,.97);color:var(--bottle-green-d);font-size:12.5px;font-weight:600;box-shadow:0 10px 26px rgba(35,30,22,.22);opacity:0;animation:chipc 9s ease-in-out infinite}
+.c1{left:36%;top:6%;animation-delay:0s}.c2{right:2%;top:50%;animation-delay:3s}.c3{left:6%;bottom:30%;animation-delay:6s}
+@keyframes chipc{0%{opacity:0;transform:translateY(10px) scale(.9)}6%{opacity:1;transform:translateY(0) scale(1.05)}10%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-8px)}}
+.js .duo-ph{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .duo-ph.in{opacity:1;transform:none}
+@media(max-width:860px){.duo-in{grid-template-columns:minmax(0,1fr)}.duo-ph{height:min(520px,115vw)}}
+@media (prefers-reduced-motion:reduce){.tick,.chip{animation:none;opacity:1}.fl,.bon img{animation:none}.js .shop,.js .duo-ph{opacity:1;transform:none}}
 
 /* faq */
 .faq{max-width:860px;margin-top:30px}
@@ -521,7 +565,7 @@ body{font-size:15px;overflow-x:clip}
 
 <nav class="rnav" aria-label="Primær navigation"><div class="rnav-in">
   <a class="rlogo" href="/" aria-label="Safir Consulting, forsiden"><i><svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true"><path d="M1 8C3.5 2.5 6 1.5 7.5 5.5C9 9.5 11.5 8.5 14 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></i>Safir Consulting</a>
-  <div class="rlinks"><a href="#beregner">Prisberegner</a><a href="#ydelser">Ydelser</a><a href="#partnerfordele">Partnertilbud</a><a href="#tilbud">Få et tilbud</a><a href="/">Ejendomsrådgivning</a></div>
+  <div class="rlinks"><a href="#beregner">Prisberegner</a><a href="#kunder">Hvem vi hjælper</a><a href="#ydelser">Ydelser</a><a href="#partnerfordele">Partnertilbud</a><a href="#tilbud">Få et tilbud</a><a href="/">Ejendomsrådgivning</a></div>
   <a class="rcta" href="#tilbud">Få et tilbud</a>
 </div></nav>
 
@@ -538,6 +582,7 @@ body{font-size:15px;overflow-x:clip}
         <source src="media/rod.mp4" type="video/mp4">
       </video>
     </figure>
+    <div class="rs-bons" id="rsBons" aria-hidden="true"></div>
     <div class="rs-ledger" id="rsLedger" aria-hidden="true">
       <div class="lg-head"><b>Hovedbog · denne måned</b><div class="lg-prog"><span id="lgPct">0 %</span><div class="lg-bar"><i id="lgBar"></i></div></div></div>
       <ul class="lg-rows" id="lgRows"></ul>
@@ -813,6 +858,40 @@ body{font-size:15px;overflow-x:clip}
   </aside>
 </main>
 
+<section class="block" id="kunder" aria-labelledby="kunder-h">
+  <div class="eyebrow">Hvem vi hjælper</div>
+  <h2 class="title" id="kunder-h">Små virksomheder med <em>travle dage</em></h2>
+  <p class="lede">Frisører, værksteder, blomsterbutikker, caféer, håndværkere og freelancere. Du passer forretningen, og vi tager bogholderiet.</p>
+  <div class="shops" id="shops">
+    <figure class="shop"><div class="shop-img"><img src="img/frisoer.webp" width="780" height="434" loading="lazy" decoding="async" alt="Frisørsalon med mørkegrøn facade og stort vindue"><span class="tick" style="--d:0s">✓ Løn kørt</span></div><figcaption><b>Frisør</b><span>Løn, moms og bilag uden bøvl</span></figcaption></figure>
+    <figure class="shop"><div class="shop-img"><img src="img/vaerksted.webp" width="780" height="436" loading="lazy" decoding="async" alt="Værksted med åben port og bil på lift"><span class="tick" style="--d:3s">✓ Moms indberettet</span></div><figcaption><b>Værksted</b><span>Fakturering og debitoropfølgning</span></figcaption></figure>
+    <figure class="shop"><div class="shop-img"><img src="img/blomster.webp" width="780" height="435" loading="lazy" decoding="async" alt="Blomsterbutik med markise og blomster foran vinduet"><span class="tick" style="--d:6s">✓ Bilag bogført</span></div><figcaption><b>Blomsterbutik</b><span>Bogføring og bankafstemning</span></figcaption></figure>
+    <figure class="shop"><div class="shop-img"><img src="img/cafe.webp" width="780" height="437" loading="lazy" decoding="async" alt="Café med sort markise og borde på fortovet"><span class="tick" style="--d:9s">✓ Bank afstemt</span></div><figcaption><b>Café</b><span>Løbende regnskab og overblik</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="block duo" id="tid" aria-labelledby="duo-h">
+  <div class="duo-in">
+    <div class="duo-txt">
+      <div class="eyebrow">Mere tid til det vigtigste</div>
+      <h2 class="title" id="duo-h">Du driver forretningen. <em>Vi tager bogholderiet.</em></h2>
+      <p class="lede">Når bilag, løn og moms er styr på, kan du bruge tiden på kunderne og på det, du er god til.</p>
+      <ul>
+        <li>Fast kontakt, der kender din virksomhed</li>
+        <li>Moms og løn til tiden</li>
+        <li>Overblik over økonomien, når du har brug for det</li>
+      </ul>
+      <div class="rs-btns"><a class="rs-btn a" href="#tilbud" style="background:var(--bottle-green);color:#f5efe4">Få et tilbud</a><a class="rs-btn g" href="#beregner" style="border-color:var(--bottle-green);color:var(--bottle-green)">Beregn din pris</a></div>
+    </div>
+    <div class="duo-ph" id="duoPh" aria-hidden="false">
+      <figure class="dp dp1"><img src="img/kvinde-laptop.webp" width="560" height="753" loading="lazy" decoding="async" alt="Kvinde i hvid skjorte smiler til sin bærbare med en kop kaffe"></figure>
+      <figure class="dp dp2"><img src="img/haandvaerker.webp" width="560" height="755" loading="lazy" decoding="async" alt="Håndværker smiler til sin telefon ved et arbejdsbord"></figure>
+      <img class="fl f1" src="img/bon_elcon.webp" alt="" width="140" loading="lazy"><img class="fl f2" src="img/bon_rema.webp" alt="" width="84" loading="lazy"><img class="fl f3" src="img/bon_q8.webp" alt="" width="110" loading="lazy">
+      <span class="chip c1">✓ Faktura sendt</span><span class="chip c2">✓ Moms klar</span><span class="chip c3">✓ Løn udbetalt</span>
+    </div>
+  </div>
+</section>
+
 <section class="intro" id="partnere" aria-label="Partnerskaber">
   <div class="panel partners">
     <div>
@@ -996,12 +1075,25 @@ var cg=document.getElementById('calGrid'),ch='',dl={5:0,13:1,24:2};for(var c=0;c
 var stage=document.getElementById('rs'),wrap=document.getElementById('rsWrap'),pov=document.getElementById('rsPov');
 var lt0=document.getElementById('lt0'),lt2=document.getElementById('lt2'),vid=document.getElementById('rsVideo'),vEl=document.getElementById('rodVid');
 var ledger=document.getElementById('rsLedger'),kpis=document.getElementById('rsKpis'),fin=document.getElementById('rsFinal'),hint=document.getElementById('rsHint'),skip=document.getElementById('rsSkip'),stamp=document.getElementById('rsStamp');
-var ROWS=[['Faktura 1042 · Leverandør','12.450,00'],['Kvittering · Kontorartikler','1.299,00'],['Bank · Husleje','18.000,00'],['Løn · 3 medarbejdere','74.850,00'],['Moms · 1. kvartal','22.310,00'],['Faktura 2077 · Kunde','48.000,00'],['Forsikring · årsbetaling','6.420,00']];
+var ROWS=[['REMA 1000 · Dagligvarer','73,80'],['EL:CON · Faktura','3.687,50'],['Q8 · Diesel','604,61'],['Bauhaus · Materialer','148,85'],['Telia · Abonnement','1.246,25'],['føtex · Kaffe og frugt','122,85'],['Dansk Håndværk · Faktura','4.387,50']];
 var lrW=document.getElementById('lgRows'),lh='';ROWS.forEach(function(r){lh+='<li class="lg-row"><span>'+r[0]+'</span><b>'+r[1]+'</b><u>Bogført</u></li>'});lrW.innerHTML=lh;
 var rowEls=[].slice.call(lrW.children),counted=[].slice.call(kpis.querySelectorAll('.kpi-n'));
 var pct=document.getElementById('lgPct'),bar=document.getElementById('lgBar'),lastP=-1,playing=true;
+var BONS=[['rema',269,420],['elcon',420,412],['q8',350,420],['bauhaus',219,420],['telia',420,402],['fotex',227,420],['haandvaerk',318,420]];
+var SXD=[.50,.935,.56,.955,.47,.97,.70],SYD=[.2,.13,.82,.66,.53,.36,.93],SXM=[.1,.9,.2,.84,.5,.95,.07],SYM=[.55,.5,.93,.9,.6,.72,.74];
+var bonWrap=document.getElementById('rsBons'),bons=BONS.map(function(b,i){var d=document.createElement('div');d.className='bon';var im=new Image();im.src='img/bon_'+b[0]+'.webp';im.alt='';im.decoding='async';im.style.animationDelay=(-i*.8)+'s';d.appendChild(im);bonWrap.appendChild(d);return {el:d,w:b[1],h:b[2],i:i}});
+var mx=0,my=0,geo=null;if(!reduce)addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;lastP=-1;req()},{passive:true});
+function layout(){var sr=stage.getBoundingClientRect(),w=sr.width,h=sr.height,m=w<860;geo={w:w,h:h,m:m};
+  var pt=ledger.style.transform;ledger.style.transform=m?'scale(1)':'translateY(-50%) scale(1)';
+  var rws=rowEls.map(function(r){var b=r.getBoundingClientRect();return {x:b.left-sr.left+b.width/2,y:b.top-sr.top+b.height/2,h:b.height}});ledger.style.transform=pt;
+  var hd=Math.min(h*.17,150)*(m?.62:1);
+  bons.forEach(function(d,i){d.dh=hd*(.82+((i*37)%7)/14);d.dw=d.dh*d.w/d.h;d.sx=(m?SXM[i]:SXD[i])*w;d.sy=(m?SYM[i]:SYD[i])*h;d.rot=(((i*61)%11)-5)*3.4;d.par=10+((i*29)%7)*3;
+    var r=rws[i];d.tx=r.x-(m?w*.18:w*.14);d.ty=r.y;d.ts=Math.min(1,r.h*.95/d.dh);d.el.style.width=d.dw+'px';d.el.style.height=d.dh+'px';d.el.style.marginLeft=(-d.dw/2)+'px';d.el.style.marginTop=(-d.dh/2)+'px'})}
 function render(p){
   var vw=stage.clientWidth,m=vw<860;
+  if(!geo||geo.w!==stage.clientWidth||geo.h!==stage.clientHeight)layout();
+  bons.forEach(function(d,i){var s0=.22+i*.032,k=ease(seg(p,s0,s0+.13)),x=lerp(d.sx+mx*d.par,d.tx,k),y=lerp(d.sy+my*d.par,d.ty,k),sc=lerp(1,d.ts,k),rot=lerp(d.rot,0,k);
+    var op=(1-seg(p,s0+.1,s0+.145))*(1-seg(p,.84,.86));d.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';d.el.style.opacity=Math.max(0,op).toFixed(2);d.el.style.visibility=op<.01?'hidden':'visible'});
   hint.style.opacity=1-seg(p,0,.06);
   /* tekst og video: rod */
   var o0=1-seg(p,.24,.3);lt0.style.opacity=o0;lt0.style.visibility=o0<.01?'hidden':'visible';lt0.style.pointerEvents=o0<.5?'none':'auto';lt0.style.transform=(m?'':'translateY(-50%) ')+'translateY('+(-24*(1-o0))+'px)';
@@ -1025,18 +1117,24 @@ function render(p){
   var so=1-seg(p,.8,.84);skip.style.opacity=so;skip.style.pointerEvents=so<.5?'none':'auto';
 }
 function frame(){var vh=innerHeight,r=wrap.getBoundingClientRect(),total=wrap.offsetHeight-vh,p=Math.min(1,Math.max(0,-r.top/total));if(r.bottom<-50)return;if(Math.abs(p-lastP)<.0004)return;lastP=p;render(p)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){geo=null;lastP=-1;req()});
 var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame()})}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){lastP=-1;req()});
+addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){geo=null;lastP=-1;req()});
 var fabEl=document.getElementById('fab');if(fabEl&&window.IntersectionObserver)new IntersectionObserver(function(es){fabEl.classList.toggle('hide2',es[0].isIntersecting)},{threshold:.08}).observe(wrap);
 if(reduce){wrap.style.height='auto';stage.style.position='relative';stage.style.minHeight='100vh';vEl.removeAttribute('autoplay');vEl.pause();render(.97)}else{render(0);req()}
 
 /* ---------- afsnit: kom ind ved scroll ---------- */
 var io=new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count!==undefined||e.target.classList.contains('offer'))countOffer(e.target);o.unobserve(e.target)}})},{threshold:.18});
-document.querySelectorAll('.chap,.svc,.limit,.partners,.offer-form,.offer,.faq').forEach(function(e){io.observe(e)});
+document.querySelectorAll('.chap,.svc,.limit,.partners,.offer-form,.offer,.faq,.shop,.duo-ph').forEach(function(e){io.observe(e)});
 function countOffer(el){var n=el.querySelector('.offer-big');if(!n||!n.dataset.to||reduce)return;var to=+n.dataset.to,t0=null;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1300);n.textContent=Math.round(to*(1-Math.pow(1-k,3)))+(n.dataset.sfx||'');if(k<1)requestAnimationFrame(st)}n.textContent='0'+(n.dataset.sfx||'');requestAnimationFrame(st)}
 /* rejse-linje tegnes */
 var jr=document.getElementById('journey');function jl(){var r=jr.getBoundingClientRect(),vh=innerHeight,k=Math.min(1,Math.max(0,(vh*.7-r.top)/(r.height)));jr.style.setProperty('--jl',k.toFixed(3))}
 addEventListener('scroll',function(){requestAnimationFrame(jl)},{passive:true});jl();
+/* parallax i fotos */
+var PX=[].slice.call(document.querySelectorAll('.shop-img img')),DP=[].slice.call(document.querySelectorAll('.dp'));
+function parTick(){var vh=innerHeight;PX.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var k=((r.top+r.height/2)-vh/2)/vh;im.style.transform='translateY('+(k*-5).toFixed(2)+'%)'});
+  DP.forEach(function(d,i){var r=d.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var k=((r.top+r.height/2)-vh/2)/vh,rot=i?2.2:-2.4;d.style.transform='translateY('+(k*(i?-34:26)).toFixed(1)+'px) rotate('+rot+'deg)'})}
+if(!reduce){addEventListener('scroll',function(){requestAnimationFrame(parTick)},{passive:true});parTick()}
 /* levende beregner: pris tæller, bilagsbunke, glidebryder */
 var sb=document.getElementById('sumMonthly'),shead=sb?sb.closest('.sum-head'):null,shown=null,pa=0;
 window.scPrice=function(el,v,monthly){var small=monthly?'<small>/ md.</small>':'';var kf=function(x){return Math.round(x).toLocaleString('da-DK')+' kr.'};
