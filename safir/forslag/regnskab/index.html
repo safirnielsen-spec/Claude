@@ -1199,14 +1199,14 @@ var lrW=document.getElementById('lgRows'),lh='';ROWS.forEach(function(r){lh+='<l
 var rowEls=[].slice.call(lrW.children),counted=[].slice.call(kpis.querySelectorAll('.kpi-n'));
 var pct=document.getElementById('lgPct'),bar=document.getElementById('lgBar'),lastP=-1,playing=false;
 var BONS=[['rema',269,420],['elcon',420,412],['q8',350,420],['bauhaus',219,420],['telia',420,402],['fotex',227,420],['haandvaerk',318,420]];
-var SXD=[.50,.935,.56,.955,.47,.97,.70],SYD=[.2,.13,.82,.66,.53,.36,.93],SXM=[.1,.9,.2,.84,.5,.95,.07],SYM=[.55,.5,.93,.9,.6,.72,.74];
+var SXD=[.60,.72,.665,.745,.585,.70,.64],SYD=[.40,.44,.54,.60,.62,.34,.50],SXM=[.40,.60,.50,.44,.60,.52,.50],SYM=[.52,.50,.58,.66,.64,.55,.60];
 var bonWrap=document.getElementById('rsBons'),bons=BONS.map(function(b,i){var d=document.createElement('div');d.className='bon';var im=new Image();im.src='img/bon_'+b[0]+'.webp';im.alt='';im.decoding='async';im.style.animationDelay=(-i*.8)+'s';d.appendChild(im);bonWrap.appendChild(d);return {el:d,w:b[1],h:b[2],i:i}});
 var mx=0,my=0,geo=null;if(!reduce)addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;lastP=-1;req()},{passive:true});
 function layout(){var sr=stage.getBoundingClientRect(),w=sr.width,h=sr.height,m=w<860;geo={w:w,h:h,m:m};
   var pt=ledger.style.transform;ledger.style.transform=m?'scale(1)':'translateY(-50%) scale(1)';
   var rws=rowEls.map(function(r){var b=r.getBoundingClientRect();return {x:b.left-sr.left+b.width/2,y:b.top-sr.top+b.height/2,h:b.height}});ledger.style.transform=pt;
   var hd=Math.min(h*.17,150)*(m?.62:1);
-  bons.forEach(function(d,i){d.dh=hd*(.82+((i*37)%7)/14);d.dw=d.dh*d.w/d.h;d.sx=(m?SXM[i]:SXD[i])*w;d.sy=(m?SYM[i]:SYD[i])*h;d.rot=(((i*61)%11)-5)*3.4;d.par=10+((i*29)%7)*3;
+  bons.forEach(function(d,i){d.dh=hd*(.66+((i*37)%7)/20)*(m?1.3:1);d.dw=d.dh*d.w/d.h;d.sx=(m?SXM[i]:SXD[i])*w;d.sy=(m?SYM[i]:SYD[i])*h;d.rot=[-14,9,-5,16,-20,6,-9][i];d.par=10+((i*29)%7)*3;
     var r=rws[i];d.tx=r.x-(m?w*.18:w*.14);d.ty=r.y;d.ts=Math.min(1,r.h*.95/d.dh);d.el.style.width=d.dw+'px';d.el.style.height=d.dh+'px';d.el.style.marginLeft=(-d.dw/2)+'px';d.el.style.marginTop=(-d.dh/2)+'px'})}
 /* efter linsen: video, kvitteringer, hovedbog, nøgletal og årsrapport (p = 0..1 for denne del) */
 function post(p){
