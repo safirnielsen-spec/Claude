@@ -296,7 +296,7 @@ body{font-size:15px;overflow-x:clip}
 #rsWrap{position:relative;height:1000vh}
 .rs-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9cdb7;color:#f8f1e2}
 .rs-stage.light{color:#231e16}
-.cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
 #cityImg{width:1672px;height:941px;max-width:none;user-select:none;-webkit-user-drag:none;display:block}
 .trees img{position:absolute;max-width:none;transform-origin:50% 100%;animation:leaf 5s ease-in-out infinite alternate;pointer-events:none;will-change:transform}
 @keyframes leaf{0%{transform:rotate(-.45deg) skewX(-.6deg)}100%{transform:rotate(.45deg) skewX(.6deg)}}
@@ -564,7 +564,7 @@ body{font-size:15px;overflow-x:clip}
 <header id="rsWrap" aria-label="Regnskab og bogholderi">
   <div class="rs-stage" id="rs">
     <div class="cam" id="cam">
-      <img id="cityImg" src="img/by2x.webp?v=1" width="1672" height="941" fetchpriority="high" alt="Luftfoto af en dansk by med etageejendomme, en gammel fabrik, en plads med springvand og havnen i baggrunden">
+      <img id="cityImg" src="img/by2x_c.webp" width="1672" height="941" fetchpriority="high" alt="Luftfoto af en dansk by med etageejendomme, en gammel fabrik, en plads med springvand og havnen i baggrunden">
       <div class="trees" aria-hidden="true"><img id="par" src="img/liv/parasol.webp?v=20261209" alt="" style="left:288px;top:787px;width:120px;height:42px;animation:none;transform-origin:60px 63px"><img id="pla" src="img/liv/planter.webp?v=20261209" alt="" style="left:1530px;top:570px;width:84px;height:68px;animation:none;transform-origin:42px 62px"></div>
       <svg id="glow" viewBox="0 0 1672 941" aria-hidden="true" style="pointer-events:none">
         <defs>
