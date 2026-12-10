@@ -339,7 +339,7 @@ body{font-size:15px;overflow-x:clip}
 .rs-stage.light .lt h2,.rs-stage.light .lt p{color:#231e16}
 .rs-video{position:absolute;z-index:2;right:max(6vw,24px);top:calc(50% + 32px);margin:0;height:min(76vh,700px);aspect-ratio:672/864;max-width:46vw;transform:translateY(-50%);border-radius:22px;overflow:hidden;box-shadow:0 34px 90px rgba(0,0,0,.5);background:#26331f}
 .rs-video video{display:block;width:100%;height:100%;object-fit:cover}
-.rs-bons{position:absolute;inset:0;z-index:4;pointer-events:none}
+.rs-bons{display:none}
 .bon{position:absolute;left:0;top:0;will-change:transform,opacity}
 .bon img{display:block;height:100%;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.38));animation:bonbob 5.5s ease-in-out infinite alternate}
 @keyframes bonbob{from{transform:translateY(-5px) rotate(-1.6deg)}to{transform:translateY(6px) rotate(1.8deg)}}
@@ -1216,7 +1216,7 @@ function layout(){var sr=stage.getBoundingClientRect(),w=sr.width,h=sr.height,m=
     var r=rws[i];d.tx=r.x-(m?w*.18:w*.14);d.ty=r.y;d.ts=Math.min(1,r.h*.95/d.dh);d.el.style.width=d.dw+'px';d.el.style.height=d.dh+'px';d.el.style.marginLeft=(-d.dw/2)+'px';d.el.style.marginTop=(-d.dh/2)+'px'})}
 /* efter linsen: video, kvitteringer, hovedbog, nøgletal og årsrapport (p = 0..1 for denne del) */
 function post(p){
-  var vw=stage.clientWidth,m=vw<860;
+  p=.3+.7*p;var vw=stage.clientWidth,m=vw<860;
   bons.forEach(function(d,i){var s0=.22+i*.032,k=ease(seg(p,s0,s0+.13)),x=lerp(d.sx+mx*d.par,d.tx,k),y=lerp(d.sy+my*d.par,d.ty,k),sc=lerp(1,d.ts,k),rot=lerp(d.rot,0,k);
     var op=(1-seg(p,s0+.1,s0+.145))*(1-seg(p,.84,.86))*seg(p,.04,.1);d.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';d.el.style.opacity=Math.max(0,op).toFixed(2);d.el.style.visibility=op<.01?'hidden':'visible'});
   var o0=seg(p,.0,.05)*(1-seg(p,.24,.3));lt0.style.opacity=o0;lt0.style.visibility=o0<.01?'hidden':'visible';lt0.style.transform=(m?'':'translateY(-50%) ')+'translateY('+(-24*(1-o0))+'px)';
