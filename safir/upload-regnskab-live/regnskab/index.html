@@ -715,6 +715,256 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',function
   </div>
 </section>
 
+<div class="block" id="beregner" style="padding-bottom:0">
+  <h2 class="title">Hvad koster jeres bogholderi?</h2>
+  <p class="lede">Udfyld de få oplysninger nedenfor og vælg de opgaver, I ønsker hjælp til. Beregningen opdateres løbende og giver et vejledende estimat på tidsforbrug og pris.</p>
+</div>
+
+<main class="wrap">
+  <form class="panel" id="calc" onsubmit="return false" autocomplete="off">
+
+    <!-- 1. Virksomheden -->
+    <section class="section">
+      <div class="section-head"><span class="step">01</span><h2>Virksomheden</h2></div>
+      <div class="grid2">
+        <div class="field">
+          <label for="company">Virksomhedsnavn <span style="text-transform:none;letter-spacing:0">(valgfrit)</span></label>
+          <input type="text" id="company" placeholder="Fx Ejendomsselskabet ApS">
+        </div>
+        <div class="field">
+          <label for="form">Virksomhedsform</label>
+          <select id="form">
+            <option value="enk">Enkeltmandsvirksomhed / I/S</option>
+            <option value="aps" selected>ApS / A/S</option>
+            <option value="holding">Holdingselskab</option>
+            <option value="ejendom">Ejendomsselskab</option>
+            <option value="forening">Forening / ejerforening</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="system">Regnskabsprogram</label>
+          <select id="system">
+            <option value="economic" selected>e-conomic</option>
+            <option value="dinero">Dinero</option>
+            <option value="billy">Billy</option>
+            <option value="uniconta">Uniconta</option>
+            <option value="bc">Microsoft Dynamics 365 Business Central</option>
+            <option value="c5">Dynamics C5 / NAV</option>
+            <option value="visma">Visma Business / Visma.net</option>
+            <option value="andet">Andet program</option>
+            <option value="intet">Har ikke et program endnu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="startMonths">Opgaven løber</label>
+          <select id="startMonths">
+            <option value="12" selected>Løbende (helårsestimat)</option>
+            <option value="6">6 måneder</option>
+            <option value="3">3 måneder</option>
+            <option value="1">1 måned</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Omfang -->
+    <section class="section">
+      <div class="section-head"><span class="step">02</span><h2>Omfang & kompleksitet</h2></div>
+
+      <div class="field">
+        <label for="postsNum">Posteringer pr. måned</label>
+        <div class="range-row">
+          <input type="range" id="postsRange" min="0" max="1500" step="10" value="50" aria-label="Posteringer pr. måned">
+          <input type="number" id="postsNum" min="0" max="20000" step="10" value="50">
+        </div>
+        <p class="hint">Et bilag med flere linjer tæller som én postering pr. linje. Er I i tvivl, så brug antal bilag pr. måned × 2.</p>
+      </div>
+
+      <div class="field" style="margin-top:22px">
+        <span class="lbl">Bilagsstand</span>
+        <div class="seg" role="radiogroup" aria-label="Bilagsstand">
+          <input type="radio" name="docs" id="docs1" value="0.9"><label for="docs1">Digitalt & ordnet<small>Bilag scannes / matches automatisk</small></label>
+          <input type="radio" name="docs" id="docs2" value="1" checked><label for="docs2">Blandet<small>Nogle bilag skal efterlyses</small></label>
+          <input type="radio" name="docs" id="docs3" value="1.3"><label for="docs3">Mangelfuldt<small>Papirbilag / mange mangler</small></label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <span class="lbl">Kompleksitet</span>
+        <div class="seg" role="radiogroup" aria-label="Kompleksitet">
+          <input type="radio" name="cx" id="cx1" value="1" checked><label for="cx1">Standard<small>Én afdeling, DKK</small></label>
+          <input type="radio" name="cx" id="cx2" value="1.15"><label for="cx2">Moderat<small>Afdelinger, projekter, valuta</small></label>
+          <input type="radio" name="cx" id="cx3" value="1.3"><label for="cx3">Høj<small>Koncern, mange lejere/ejendomme</small></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Opgaver -->
+    <section class="section">
+      <div class="section-head"><span class="step">03</span><h2>Hvad ønsker I hjælp til?</h2></div>
+      <div class="tasks" id="tasks">
+
+        <div class="group-lbl">Løbende opgaver</div>
+
+        <div class="task" data-task="bogforing">
+          <label class="task-main"><input type="checkbox" checked>
+            <span class="task-txt"><span class="task-title">Bogføring</span><span class="task-desc">Registrering af køb, salg og øvrige bilag.</span></span>
+            <span class="task-tag" data-rate></span></label>
+        </div>
+
+        <div class="task" data-task="afstemning">
+          <label class="task-main"><input type="checkbox" checked>
+            <span class="task-txt"><span class="task-title">Bankafstemning</span><span class="task-desc">Afstemning af bankkonti og kreditkort mod bogføringen.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="banks">Antal bank-/kortkonti</label><input type="number" id="banks" min="1" max="50" value="1"></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="debkred">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Debitor- & kreditorafstemning</span><span class="task-desc">Afstemning af kunde- og leverandørsaldi samt mellemregninger.</span></span>
+            <span class="task-tag" data-rate></span></label>
+        </div>
+
+        <div class="task" data-task="betaling">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Betaling af fakturaer</span><span class="task-desc">Godkendelsesflow, klargøring og betaling af leverandørfakturaer.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="bills">Leverandørfakturaer pr. måned</label><input type="number" id="bills" min="0" max="5000" value="30"></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="fakturering">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Fakturering af kunder</span><span class="task-desc">Udstedelse af salgsfakturaer, kreditnotaer og huslejeopkrævninger.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="invoices">Salgsfakturaer pr. måned</label><input type="number" id="invoices" min="0" max="5000" value="20"></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="rykker">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Debitoropfølgning & rykkere</span><span class="task-desc">Opfølgning på forfaldne betalinger og udsendelse af rykkere.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="overdue">Forfaldne fakturaer pr. måned</label><input type="number" id="overdue" min="0" max="2000" value="5"></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="lon">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Løn</span><span class="task-desc">Lønkørsel, indberetning, ferie, sygdom og bogføring af løn.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="employees">Antal medarbejdere</label><input type="number" id="employees" min="1" max="500" value="3"></div>
+            <div class="field"><label for="payFreq">Lønperiode</label>
+              <select id="payFreq"><option value="1" selected>Månedsløn</option><option value="2.17">14-dagesløn</option><option value="3.17">Både måneds- og 14-dagesløn</option></select></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="moms">
+          <label class="task-main"><input type="checkbox" checked>
+            <span class="task-txt"><span class="task-title">Momsindberetning</span><span class="task-desc">Opgørelse, afstemning og indberetning af moms til SKAT.</span></span>
+            <span class="task-tag fixed" data-rate></span></label>
+          <div class="task-opts task-opts-full">
+            <div class="field">
+              <span class="lbl">Hvor ofte skal I indberette moms?</span>
+              <div class="seg" role="radiogroup" aria-label="Momsperiode">
+                <input type="radio" name="vatPeriod" id="vat12" value="12"><label for="vat12">Månedlig<small>12 indberetninger pr. år</small></label>
+                <input type="radio" name="vatPeriod" id="vat4" value="4" checked><label for="vat4">Kvartalsvis<small>4 indberetninger pr. år</small></label>
+                <input type="radio" name="vatPeriod" id="vat2" value="2"><label for="vat2">Halvårlig<small>2 indberetninger pr. år</small></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="task" data-task="rapport">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Periodeafslutning & rapportering</span><span class="task-desc">Periodisering, afskrivninger og rapport med nøgletal til ledelsen.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="reportFreq">Frekvens</label>
+              <select id="reportFreq"><option value="12" selected>Månedlig</option><option value="4">Kvartalsvis</option></select></div>
+          </div>
+        </div>
+
+        <div class="group-lbl">Årlige opgaver</div>
+
+        <div class="task" data-task="aarsregnskab">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Årsregnskab & årsafslutning</span><span class="task-desc">Årsafstemninger, efterposteringer og materiale til revisor / årsrapport.</span></span>
+            <span class="task-tag" data-rate></span></label>
+        </div>
+
+        <div class="task" data-task="budget">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Budget & likviditetsprognose</span><span class="task-desc">Udarbejdelse af årsbudget og likviditetsbudget.</span></span>
+            <span class="task-tag" data-rate></span></label>
+        </div>
+
+        <div class="group-lbl">Engangsopgaver</div>
+
+        <div class="task" data-task="oprydning">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Oprydning / bagudrettet bogføring</span><span class="task-desc">Indhentning af efterslæb og oprydning i tidligere perioder.</span></span>
+            <span class="task-tag" data-rate></span></label>
+          <div class="task-opts">
+            <div class="field"><label for="backlog">Antal måneder i efterslæb</label><input type="number" id="backlog" min="1" max="60" value="3"></div>
+          </div>
+        </div>
+
+        <div class="task" data-task="opsaetning">
+          <label class="task-main"><input type="checkbox">
+            <span class="task-txt"><span class="task-title">Opsætning / skift af regnskabsprogram</span><span class="task-desc">Kontoplan, momskoder, bankintegration og overførsel af saldi.</span></span>
+            <span class="task-tag" data-rate></span></label>
+        </div>
+
+      </div>
+    </section>
+  </form>
+
+  <!-- Opsummering -->
+  <aside class="panel summary" aria-live="polite">
+    <div class="sum-head">
+      <div class="eyebrow" id="sumEyebrow">Månedlig betaling · ekskl. moms</div>
+      <div class="sum-big" id="sumMonthly">0 kr.<small>/ md.</small></div>
+      <div class="sum-sub" id="sumMonthlySub">Gennemsnit pr. måned</div>
+    </div>
+    <div class="sum-body">
+      <div id="sumRows"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="openLead" aria-expanded="false" aria-controls="lead">Send forespørgsel</button>
+      <button class="btn ghost" type="button" id="copyBtn">Kopiér opsummering</button>
+      <button class="btn ghost" type="button" onclick="window.print()">Print / gem som PDF</button>
+    </div>
+    <form class="lead" id="lead" hidden onsubmit="return false" novalidate>
+      <div class="lead-title">Send mig din forespørgsel</div>
+      <p class="lead-sub">Dit estimat sendes med automatisk. Jeg vender tilbage inden for én hverdag.</p>
+      <div class="lead-field"><label class="flabel" for="fNavn">Navn</label>
+        <input class="finput" type="text" id="fNavn" name="name" autocomplete="name" placeholder="Dit fulde navn"></div>
+      <div class="lead-field"><label class="flabel" for="fEmail">E-mail</label>
+        <input class="finput" type="email" id="fEmail" name="email" autocomplete="email" placeholder="din@email.dk"></div>
+      <div class="lead-field"><label class="flabel" for="fTlf">Telefon</label>
+        <input class="finput" type="tel" id="fTlf" name="telefon" autocomplete="tel" placeholder="+45 00 00 00 00"></div>
+      <div class="lead-field"><label class="flabel" for="fNote">Besked (valgfrit)</label>
+        <input class="finput" type="text" id="fNote" name="besked" placeholder="Kort beskrivelse af jeres situation"></div>
+      <div class="privacy-check">
+        <input type="checkbox" id="priv">
+        <label for="priv">Jeg accepterer at Safir Regnskab (Safir Consulting) må kontakte mig vedr. denne henvendelse. Læs <a href="/privatliv" target="_blank" rel="noopener">privatlivspolitikken</a>.</label>
+      </div>
+      <button class="btn-submit" type="button" id="submitLead">Send besked</button>
+      <div class="fmsg" id="formMsg" role="status"></div>
+    </form>
+    <p class="note">Estimatet er vejledende og baseret på de oplyste parametre. Alle priser er ekskl. moms. Momsindberetning afregnes til fast pris pr. indberetning. Løbende opgaver har en minimumspris på <span id="minNote"></span> pr. måned, og løn min. <span id="minPayNote"></span> pr. måned. Endeligt tilbud gives efter en kort, uforpligtende gennemgang.</p>
+  </aside>
+</main>
+
+
+
 <section class="block split" id="om" aria-labelledby="om-h">
   <div class="sec-head"><h2 class="title" id="om-h">Du får mig, ikke en sagsbehandler</h2></div>
 <div class="sec-body"><div class="about">
@@ -968,253 +1218,7 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',function
     </div></div>
 </section>
 
-<div class="block" id="beregner" style="padding-bottom:0">
-  <h2 class="title">Hvad koster jeres bogholderi?</h2>
-  <p class="lede">Udfyld de få oplysninger nedenfor og vælg de opgaver, I ønsker hjælp til. Beregningen opdateres løbende og giver et vejledende estimat på tidsforbrug og pris.</p>
-</div>
 
-<main class="wrap">
-  <form class="panel" id="calc" onsubmit="return false" autocomplete="off">
-
-    <!-- 1. Virksomheden -->
-    <section class="section">
-      <div class="section-head"><span class="step">01</span><h2>Virksomheden</h2></div>
-      <div class="grid2">
-        <div class="field">
-          <label for="company">Virksomhedsnavn <span style="text-transform:none;letter-spacing:0">(valgfrit)</span></label>
-          <input type="text" id="company" placeholder="Fx Ejendomsselskabet ApS">
-        </div>
-        <div class="field">
-          <label for="form">Virksomhedsform</label>
-          <select id="form">
-            <option value="enk">Enkeltmandsvirksomhed / I/S</option>
-            <option value="aps" selected>ApS / A/S</option>
-            <option value="holding">Holdingselskab</option>
-            <option value="ejendom">Ejendomsselskab</option>
-            <option value="forening">Forening / ejerforening</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="system">Regnskabsprogram</label>
-          <select id="system">
-            <option value="economic" selected>e-conomic</option>
-            <option value="dinero">Dinero</option>
-            <option value="billy">Billy</option>
-            <option value="uniconta">Uniconta</option>
-            <option value="bc">Microsoft Dynamics 365 Business Central</option>
-            <option value="c5">Dynamics C5 / NAV</option>
-            <option value="visma">Visma Business / Visma.net</option>
-            <option value="andet">Andet program</option>
-            <option value="intet">Har ikke et program endnu</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="startMonths">Opgaven løber</label>
-          <select id="startMonths">
-            <option value="12" selected>Løbende (helårsestimat)</option>
-            <option value="6">6 måneder</option>
-            <option value="3">3 måneder</option>
-            <option value="1">1 måned</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Omfang -->
-    <section class="section">
-      <div class="section-head"><span class="step">02</span><h2>Omfang & kompleksitet</h2></div>
-
-      <div class="field">
-        <label for="postsNum">Posteringer pr. måned</label>
-        <div class="range-row">
-          <input type="range" id="postsRange" min="0" max="1500" step="10" value="50" aria-label="Posteringer pr. måned">
-          <input type="number" id="postsNum" min="0" max="20000" step="10" value="50">
-        </div>
-        <p class="hint">Et bilag med flere linjer tæller som én postering pr. linje. Er I i tvivl, så brug antal bilag pr. måned × 2.</p>
-      </div>
-
-      <div class="field" style="margin-top:22px">
-        <span class="lbl">Bilagsstand</span>
-        <div class="seg" role="radiogroup" aria-label="Bilagsstand">
-          <input type="radio" name="docs" id="docs1" value="0.9"><label for="docs1">Digitalt & ordnet<small>Bilag scannes / matches automatisk</small></label>
-          <input type="radio" name="docs" id="docs2" value="1" checked><label for="docs2">Blandet<small>Nogle bilag skal efterlyses</small></label>
-          <input type="radio" name="docs" id="docs3" value="1.3"><label for="docs3">Mangelfuldt<small>Papirbilag / mange mangler</small></label>
-        </div>
-      </div>
-
-      <div class="field" style="margin-top:18px">
-        <span class="lbl">Kompleksitet</span>
-        <div class="seg" role="radiogroup" aria-label="Kompleksitet">
-          <input type="radio" name="cx" id="cx1" value="1" checked><label for="cx1">Standard<small>Én afdeling, DKK</small></label>
-          <input type="radio" name="cx" id="cx2" value="1.15"><label for="cx2">Moderat<small>Afdelinger, projekter, valuta</small></label>
-          <input type="radio" name="cx" id="cx3" value="1.3"><label for="cx3">Høj<small>Koncern, mange lejere/ejendomme</small></label>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Opgaver -->
-    <section class="section">
-      <div class="section-head"><span class="step">03</span><h2>Hvad ønsker I hjælp til?</h2></div>
-      <div class="tasks" id="tasks">
-
-        <div class="group-lbl">Løbende opgaver</div>
-
-        <div class="task" data-task="bogforing">
-          <label class="task-main"><input type="checkbox" checked>
-            <span class="task-txt"><span class="task-title">Bogføring</span><span class="task-desc">Registrering af køb, salg og øvrige bilag.</span></span>
-            <span class="task-tag" data-rate></span></label>
-        </div>
-
-        <div class="task" data-task="afstemning">
-          <label class="task-main"><input type="checkbox" checked>
-            <span class="task-txt"><span class="task-title">Bankafstemning</span><span class="task-desc">Afstemning af bankkonti og kreditkort mod bogføringen.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="banks">Antal bank-/kortkonti</label><input type="number" id="banks" min="1" max="50" value="1"></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="debkred">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Debitor- & kreditorafstemning</span><span class="task-desc">Afstemning af kunde- og leverandørsaldi samt mellemregninger.</span></span>
-            <span class="task-tag" data-rate></span></label>
-        </div>
-
-        <div class="task" data-task="betaling">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Betaling af fakturaer</span><span class="task-desc">Godkendelsesflow, klargøring og betaling af leverandørfakturaer.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="bills">Leverandørfakturaer pr. måned</label><input type="number" id="bills" min="0" max="5000" value="30"></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="fakturering">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Fakturering af kunder</span><span class="task-desc">Udstedelse af salgsfakturaer, kreditnotaer og huslejeopkrævninger.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="invoices">Salgsfakturaer pr. måned</label><input type="number" id="invoices" min="0" max="5000" value="20"></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="rykker">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Debitoropfølgning & rykkere</span><span class="task-desc">Opfølgning på forfaldne betalinger og udsendelse af rykkere.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="overdue">Forfaldne fakturaer pr. måned</label><input type="number" id="overdue" min="0" max="2000" value="5"></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="lon">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Løn</span><span class="task-desc">Lønkørsel, indberetning, ferie, sygdom og bogføring af løn.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="employees">Antal medarbejdere</label><input type="number" id="employees" min="1" max="500" value="3"></div>
-            <div class="field"><label for="payFreq">Lønperiode</label>
-              <select id="payFreq"><option value="1" selected>Månedsløn</option><option value="2.17">14-dagesløn</option><option value="3.17">Både måneds- og 14-dagesløn</option></select></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="moms">
-          <label class="task-main"><input type="checkbox" checked>
-            <span class="task-txt"><span class="task-title">Momsindberetning</span><span class="task-desc">Opgørelse, afstemning og indberetning af moms til SKAT.</span></span>
-            <span class="task-tag fixed" data-rate></span></label>
-          <div class="task-opts task-opts-full">
-            <div class="field">
-              <span class="lbl">Hvor ofte skal I indberette moms?</span>
-              <div class="seg" role="radiogroup" aria-label="Momsperiode">
-                <input type="radio" name="vatPeriod" id="vat12" value="12"><label for="vat12">Månedlig<small>12 indberetninger pr. år</small></label>
-                <input type="radio" name="vatPeriod" id="vat4" value="4" checked><label for="vat4">Kvartalsvis<small>4 indberetninger pr. år</small></label>
-                <input type="radio" name="vatPeriod" id="vat2" value="2"><label for="vat2">Halvårlig<small>2 indberetninger pr. år</small></label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="task" data-task="rapport">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Periodeafslutning & rapportering</span><span class="task-desc">Periodisering, afskrivninger og rapport med nøgletal til ledelsen.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="reportFreq">Frekvens</label>
-              <select id="reportFreq"><option value="12" selected>Månedlig</option><option value="4">Kvartalsvis</option></select></div>
-          </div>
-        </div>
-
-        <div class="group-lbl">Årlige opgaver</div>
-
-        <div class="task" data-task="aarsregnskab">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Årsregnskab & årsafslutning</span><span class="task-desc">Årsafstemninger, efterposteringer og materiale til revisor / årsrapport.</span></span>
-            <span class="task-tag" data-rate></span></label>
-        </div>
-
-        <div class="task" data-task="budget">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Budget & likviditetsprognose</span><span class="task-desc">Udarbejdelse af årsbudget og likviditetsbudget.</span></span>
-            <span class="task-tag" data-rate></span></label>
-        </div>
-
-        <div class="group-lbl">Engangsopgaver</div>
-
-        <div class="task" data-task="oprydning">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Oprydning / bagudrettet bogføring</span><span class="task-desc">Indhentning af efterslæb og oprydning i tidligere perioder.</span></span>
-            <span class="task-tag" data-rate></span></label>
-          <div class="task-opts">
-            <div class="field"><label for="backlog">Antal måneder i efterslæb</label><input type="number" id="backlog" min="1" max="60" value="3"></div>
-          </div>
-        </div>
-
-        <div class="task" data-task="opsaetning">
-          <label class="task-main"><input type="checkbox">
-            <span class="task-txt"><span class="task-title">Opsætning / skift af regnskabsprogram</span><span class="task-desc">Kontoplan, momskoder, bankintegration og overførsel af saldi.</span></span>
-            <span class="task-tag" data-rate></span></label>
-        </div>
-
-      </div>
-    </section>
-  </form>
-
-  <!-- Opsummering -->
-  <aside class="panel summary" aria-live="polite">
-    <div class="sum-head">
-      <div class="eyebrow" id="sumEyebrow">Månedlig betaling · ekskl. moms</div>
-      <div class="sum-big" id="sumMonthly">0 kr.<small>/ md.</small></div>
-      <div class="sum-sub" id="sumMonthlySub">Gennemsnit pr. måned</div>
-    </div>
-    <div class="sum-body">
-      <div id="sumRows"></div>
-    </div>
-    <div class="actions">
-      <button class="btn" type="button" id="openLead" aria-expanded="false" aria-controls="lead">Send forespørgsel</button>
-      <button class="btn ghost" type="button" id="copyBtn">Kopiér opsummering</button>
-      <button class="btn ghost" type="button" onclick="window.print()">Print / gem som PDF</button>
-    </div>
-    <form class="lead" id="lead" hidden onsubmit="return false" novalidate>
-      <div class="lead-title">Send mig din forespørgsel</div>
-      <p class="lead-sub">Dit estimat sendes med automatisk. Jeg vender tilbage inden for én hverdag.</p>
-      <div class="lead-field"><label class="flabel" for="fNavn">Navn</label>
-        <input class="finput" type="text" id="fNavn" name="name" autocomplete="name" placeholder="Dit fulde navn"></div>
-      <div class="lead-field"><label class="flabel" for="fEmail">E-mail</label>
-        <input class="finput" type="email" id="fEmail" name="email" autocomplete="email" placeholder="din@email.dk"></div>
-      <div class="lead-field"><label class="flabel" for="fTlf">Telefon</label>
-        <input class="finput" type="tel" id="fTlf" name="telefon" autocomplete="tel" placeholder="+45 00 00 00 00"></div>
-      <div class="lead-field"><label class="flabel" for="fNote">Besked (valgfrit)</label>
-        <input class="finput" type="text" id="fNote" name="besked" placeholder="Kort beskrivelse af jeres situation"></div>
-      <div class="privacy-check">
-        <input type="checkbox" id="priv">
-        <label for="priv">Jeg accepterer at Safir Regnskab (Safir Consulting) må kontakte mig vedr. denne henvendelse. Læs <a href="/privatliv" target="_blank" rel="noopener">privatlivspolitikken</a>.</label>
-      </div>
-      <button class="btn-submit" type="button" id="submitLead">Send besked</button>
-      <div class="fmsg" id="formMsg" role="status"></div>
-    </form>
-    <p class="note">Estimatet er vejledende og baseret på de oplyste parametre. Alle priser er ekskl. moms. Momsindberetning afregnes til fast pris pr. indberetning. Løbende opgaver har en minimumspris på <span id="minNote"></span> pr. måned, og løn min. <span id="minPayNote"></span> pr. måned. Endeligt tilbud gives efter en kort, uforpligtende gennemgang.</p>
-  </aside>
-</main>
 
 <a class="fab" id="fab" href="#tilbud">Få et tilbud</a>
 

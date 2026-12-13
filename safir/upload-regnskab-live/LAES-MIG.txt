@@ -7,3 +7,4 @@ Tøm browserens cache (Ctrl/Cmd+Shift+R) og tjek www.safirconsulting.dk/regnskab
 2. Delingsbillede (LinkedIn, Facebook m.fl.) er dit portræt: og-mark.jpg, med og:image- og twitter-tags.
 3. Sektionen "Bogført, afstemt og klar til tiden" (hovedbogen) er sat ind lige efter forsiden som sektion 2.
 Alt andet er uændret.
+4. Prisberegneren er flyttet op som sektion 4 (lige efter partner-panelet "Revisorpartner hos Dinero og Shine").
