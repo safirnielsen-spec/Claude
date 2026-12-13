@@ -1,0 +1,9 @@
+UPLOAD TIL SIMPLY.COM
+Upload mappen "regnskab" (med index.html og og-mark.jpg) til din webroot, så den ligger på /regnskab/. Overskriv den nuværende index.html.
+Tøm browserens cache (Ctrl/Cmd+Shift+R) og tjek www.safirconsulting.dk/regnskab
+
+Ændringer i forhold til din nuværende side:
+1. Minimumspris på løbende bogføring er ændret fra 1.500 kr. til 999 kr./md. (beregner, tabel, FAQ og strukturerede data).
+2. Delingsbillede (LinkedIn, Facebook m.fl.) er dit portræt: og-mark.jpg, med og:image- og twitter-tags.
+3. Sektionen "Bogført, afstemt og klar til tiden" (hovedbogen) er sat ind lige efter forsiden som sektion 2.
+Alt andet er uændret.
