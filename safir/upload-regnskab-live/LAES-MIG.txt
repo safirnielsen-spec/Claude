@@ -3,7 +3,7 @@ Upload mappen "regnskab" (med index.html og og-mark.jpg) til din webroot, så de
 Tøm browserens cache (Ctrl/Cmd+Shift+R) og tjek www.safirconsulting.dk/regnskab
 
 Ændringer i forhold til din nuværende side:
-1. Minimumspris på løbende bogføring er ændret fra 1.500 kr. til 999 kr./md. (beregner, tabel, FAQ og strukturerede data).
+1. Priser: minimum for løbende bogføring er "fra 970 kr. pr. måned" (før 1.500 kr.), og momsindberetning er "fra 695 kr. pr. indberetning" (før 1.000 kr.). Rettet i beregner, prisoversigt, FAQ og strukturerede data.
 2. Delingsbillede (LinkedIn, Facebook m.fl.) er dit portræt: og-mark.jpg, med og:image- og twitter-tags.
 3. Sektionen "Bogført, afstemt og klar til tiden" (hovedbogen) er sat ind lige efter forsiden som sektion 2.
 Alt andet er uændret.
