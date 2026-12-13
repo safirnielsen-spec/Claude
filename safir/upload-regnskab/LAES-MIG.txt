@@ -1,0 +1,5 @@
+UPLOAD TIL SIMPLY.COM
+1. Upload mappen "regnskab" (hele mappen, med index.html, og-regnskab.jpg og img/) til din webroot, så den ligger på /regnskab/. Det overskriver den nuværende side.
+2. Upload sitemap.xml og llms.txt til webroot (ved siden af forsidens index.html). De overskriver de nuværende.
+3. Tøm browserens cache (Ctrl/Cmd+Shift+R) og tjek www.safirconsulting.dk/regnskab/.
+Bemærk: siden er sat til at måtte indekseres (index, follow). Den gamle side var noindex.
